@@ -26,6 +26,9 @@ main{max-width:1300px;margin:0 auto;padding:10px 20px 40px}
 .vs{align-self:center;font-weight:800;font-size:26px;color:var(--red)}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;transition:.15s}
 .card.pick{cursor:pointer}
+.card.chosen{border-color:#3ddc84!important;box-shadow:0 0 0 4px rgba(61,220,132,.45),0 0 28px rgba(61,220,132,.5);transform:scale(1.025)!important;position:relative;z-index:2}
+.card.chosen::after{content:"\2713  PICKED";position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#3ddc84;color:#06210f;font-weight:800;font-size:14px;letter-spacing:.08em;padding:4px 14px;border-radius:999px;z-index:3}
+.card.notchosen{opacity:.35;transition:opacity .1s}
 .card.pick:hover{border-color:var(--red);transform:translateY(-3px)}
 .stage{height:230px;display:flex;align-items:center;justify-content:center}
 .small .stage{height:120px}
@@ -384,7 +387,20 @@ function advance() {
 }
 const snap = () => JSON.stringify({ ranked: S.ranked, pending: S.pending, cur: S.cur, lo: S.lo, hi: S.hi });
 
+let pickLock = false;
+// Brief highlight of the picked card (clicks, taps and arrow keys all go through here) so viewers can see the choice.
 function choose(curWins) {
+  if (pickLock) return;
+  const cards = document.querySelectorAll(".arena .card");
+  if (cards.length === 2 && S.cur != null) {
+    const a = S.cur, b = S.ranked[pivot()][0], left = flip ? b : a;
+    const ix = ((curWins ? a : b) === left) ? 0 : 1;
+    cards[ix].classList.add("chosen"); cards[1 - ix].classList.add("notchosen");
+    pickLock = true;
+    setTimeout(() => { pickLock = false; commitChoose(curWins); }, 260);
+  } else commitChoose(curWins);
+}
+function commitChoose(curWins) {
   S.hist.push(snap()); if (S.hist.length > 25) S.hist.shift();
   const mid = pivot();
   if (curWins) S.hi = mid; else S.lo = mid + 1;
