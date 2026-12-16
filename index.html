@@ -78,6 +78,54 @@ main{max-width:1300px;margin:0 auto;padding:10px 20px 40px}
 .wgrid small{display:block;font-size:11px;color:var(--mut);letter-spacing:.3px;margin-top:6px;font-weight:400;text-transform:none}
 .share{max-width:560px;margin:10px auto;text-align:center}
 .prev{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+/* ---- J. Cole song ranker ---- */
+.song .stage{height:auto;aspect-ratio:1/1;max-height:250px;margin:0 auto;width:100%}
+.song .stage img{width:auto;height:100%;max-width:100%;border-radius:6px;object-fit:cover;aspect-ratio:1/1;background:#0f1923}
+.small.song .stage{max-height:120px}
+.song .sub{text-align:center;color:var(--mut);font-size:12px;margin-top:2px;min-height:16px}
+.song .pv{margin-top:10px}
+.cs{max-width:1000px;margin:0 auto}
+.cs h2{color:var(--txt);margin:14px 0 4px;text-align:center}
+.cs .lead{text-align:center;color:var(--mut);font-size:13px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.chips button{text-transform:none;letter-spacing:0;padding:8px 12px;font-size:13px}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);cursor:pointer}
+.ctl input[type=checkbox],.cg input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--red);flex:none}
+.ctl input[type=search]{min-width:240px;flex:1 1 240px;max-width:420px}
+.csec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 8px;color:var(--mut);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+.csec button{font-size:11px;padding:4px 10px}
+.cg{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.cg.has{border-color:#5a3a40}
+.cgh{display:grid;grid-template-columns:22px 54px 1fr auto 18px;gap:12px;align-items:center;padding:8px 12px;cursor:pointer}
+.cgh:hover{background:#22303d}
+.cgh .cv{width:54px;height:54px;border-radius:4px;background:#0f1923;object-fit:cover;display:block}
+.cgh .t{font-weight:700;font-size:15px}
+.cgh .m{color:var(--mut);font-size:12px;margin-top:2px}
+.cgh .ct{font-size:13px;color:var(--mut);white-space:nowrap}
+.cgh .ct b{color:var(--txt)}
+.cgh .ar{color:var(--mut);transition:.15s}
+.cg.open .ar{transform:rotate(90deg)}
+.cgb{display:none;border-top:1px solid var(--line);padding:8px 12px 12px;background:#17212b}
+.cg.open .cgb{display:block}
+.cgb .acts{display:flex;gap:8px;margin-bottom:8px}
+.cgb .acts button{font-size:11px;padding:4px 10px}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 14px}
+.sl label{display:flex;gap:8px;align-items:flex-start;padding:5px 4px;border-radius:4px;font-size:14px;cursor:pointer;line-height:1.25}
+.sl label:hover{background:#22303d}
+.sl label.dim{opacity:.4;cursor:default}
+.sl small{color:var(--mut);font-size:11px;display:block}
+.sl input{margin-top:1px;width:17px;height:17px;padding:0;accent-color:var(--red);flex:none}
+.cbar{position:sticky;bottom:0;z-index:20;margin:18px -20px 0;padding:10px 20px;background:rgba(15,25,35,.96);border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
+.cbar .cn{font-size:14px}
+.cbar .cn small{display:block;color:var(--mut);font-size:12px}
+.cbar button.go{background:var(--red);border-color:var(--red);padding:12px 26px;font-weight:700}
+.lbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.lbtns a{color:var(--txt);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:8px 14px;font-size:13px;background:#0f1923}
+.lbtns a:hover{border-color:var(--red)}
+.lcov{display:block;width:min(240px,60%);aspect-ratio:1/1;object-fit:cover;border-radius:6px;margin:6px auto 10px;background:#0f1923}
+.vbox audio{width:100%;display:block;margin-top:6px}
+.note{max-width:720px;margin:26px auto 0;color:var(--mut);font-size:12px;text-align:center;line-height:1.5}
 button,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .card.pick:active{border-color:var(--red);transform:scale(.99)}
 @media(hover:none){.card.pick:hover{transform:none;border-color:var(--line)}}
@@ -119,6 +167,15 @@ input,select{font-size:16px}
 .wgrid button{padding:14px 6px;font-size:15px}
 .ex img{height:46px}
 .ex div{font-size:11px}
+.song .stage{height:clamp(90px,19svh,170px);aspect-ratio:auto}
+.song .stage img{height:100%}
+.row img.sq{width:40px;height:40px;margin:0 auto}
+.cgh{grid-template-columns:22px 44px 1fr 18px;gap:8px;padding:8px}
+.cgh .cv{width:44px;height:44px}
+.cgh .ct{display:none}
+.sl{grid-template-columns:1fr}
+.cbar{margin:14px -10px 0;padding:8px 10px;bottom:calc(56px + env(safe-area-inset-bottom))}
+.cbar button.go{padding:10px 18px}
 }
 </style>
 </head>
@@ -139,11 +196,12 @@ input,select{font-size:16px}
 
 <script>
 const API = "https://valorant-api.com/v1";
+const COLE = "J. Cole";
 let WEAPONS = [];
-const isWeapon = k => k !== "Maps" && k !== "Agents";
-const nounOf = k => isWeapon(k) ? k + " skins" : k.toLowerCase();
-const itemOf = k => isWeapon(k) ? "skin" : k === "Maps" ? "map" : "agent";
-const titleOf = k => !k ? "Valorant <b>Ranker</b>" : isWeapon(k) ? k + " <b>Skin</b> Ranker" : (k === "Maps" ? "Map" : "Agent") + " <b>Ranker</b>";
+const isWeapon = k => k !== "Maps" && k !== "Agents" && k !== COLE;
+const nounOf = k => k === COLE ? "J. Cole songs" : isWeapon(k) ? k + " skins" : k.toLowerCase();
+const itemOf = k => k === COLE ? "song" : isWeapon(k) ? "skin" : k === "Maps" ? "map" : "agent";
+const titleOf = k => !k ? "Valorant <b>Ranker</b>" : k === COLE ? "J. Cole <b>Song</b> Ranker" : isWeapon(k) ? k + " <b>Skin</b> Ranker" : (k === "Maps" ? "Map" : "Agent") + " <b>Ranker</b>";
 const ADMIN_PW = "lemonexusisthebest";
 const keyOf = w => "skinRanker_" + w;
 let skinsBy = {}, tiers = {}, W = null, skins = {}, S = null, flip = false, view = "H", decideOpen = false;
@@ -153,6 +211,7 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 
 async function load() {
   $("main").innerHTML = '<div class="msg">Fetching the latest skin lists…</div>';
+  buildCole();
   try {
     const [w, t, mp, ag] = await Promise.all([
       fetch(API + "/weapons").then(r => r.json()),
@@ -200,8 +259,9 @@ async function load() {
     });
   } catch (e) {
     $("info").textContent = "";
-    $("main").innerHTML = '<div class="msg">Could not load skin data (are you online?).<br><br><button id="rt">Retry</button></div>';
+    $("main").innerHTML = '<div class="msg">Could not load skin data (are you online?).<br><br><button id="rt">Retry</button><br><br><button id="rc">Open J. Cole song ranker anyway</button></div>';
     $("rt").onclick = load;
+    $("rc").onclick = () => pickWeapon(COLE);
     return;
   }
   go("H");
@@ -219,8 +279,12 @@ function save() { try { localStorage.setItem(keyOf(W), JSON.stringify(S)); } cat
 const ORDER = ["Select", "Deluxe", "Premium", "Exclusive", "Ultra"];
 const tierIdx = t => { const i = ORDER.indexOf(t.name); return i >= 0 ? i : (typeof t.rank === "number" ? t.rank : -1); };
 const isPremium = s => { const t = tiers[s.tier]; return !!t && tierIdx(t) >= 2; };
-function activeSkins(w, mode) {
+function activeSkins(w, mode, set) {
   const all = skinsBy[w];
+  if (w === COLE) {
+    if (!set) return all;
+    const o = {}; set.forEach(id => { if (all[id]) o[id] = all[id]; }); return o;
+  }
   if (mode !== "premium") return all;
   const o = {};
   Object.values(all).forEach(s => { if (isPremium(s)) o[s.id] = s; });
@@ -236,26 +300,33 @@ function flat() {
   return out;
 }
 
-function pickWeapon(w) {
-  W = w; S = null; skins = skinsBy[w];
-  const saved = readSaved(w);
-  if (!saved) { if (isWeapon(w)) return go("S"); return startRanking("all"); }
-  S = saved; S.mode = S.mode || "all"; S.hist = S.hist || [];
-  skins = activeSkins(w, S.mode);
+// Re-syncs a saved ranking with the items that are currently in play (also used when the J. Cole song selection changes).
+function normalize(reset) {
+  skins = activeSkins(W, S.mode, S.set);
   const ok = id => skins[id];
   S.ranked = S.ranked.map(g => Array.isArray(g) ? g : [g]).map(g => g.filter(ok)).filter(g => g.length);
   S.pending = S.pending.filter(ok); S.pivot = null;
   if (S.cur && !ok(S.cur)) S.cur = null;
   const known = new Set([...S.ranked.flat(), ...S.pending, S.cur]);
   Object.keys(skins).forEach(id => { if (!known.has(id)) S.pending.push(id); });
+  if (reset && S.cur != null) { S.lo = 0; S.hi = S.ranked.length; }
   if (S.hi > S.ranked.length) S.hi = S.ranked.length;
   if (S.lo > S.hi) S.lo = S.hi;
+}
+
+function pickWeapon(w) {
+  W = w; S = null; skins = skinsBy[w];
+  const saved = readSaved(w);
+  if (!saved) { if (isWeapon(w) || w === COLE) return go("S"); return startRanking("all"); }
+  S = saved; S.mode = S.mode || "all"; S.hist = S.hist || [];
+  normalize();
   advance(); save(); go("R");
 }
 
-function startRanking(mode) {
-  skins = activeSkins(W, mode);
+function startRanking(mode, set) {
+  skins = activeSkins(W, mode, set);
   S = { mode, ranked: [], pending: shuffle(Object.keys(skins)), cur: null, lo: 0, hi: 0, hist: [] };
+  if (set) S.set = set.slice();
   advance(); save(); go("R");
 }
 
@@ -378,7 +449,7 @@ function videoFor(s, i) {
 }
 function closeVideo() {
   const o = document.getElementById("vm"); if (!o) return;
-  const v = o.querySelector("video"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+  const v = o.querySelector("video,audio"); try { if (v) { v.pause(); v.removeAttribute("src"); v.load(); } } catch (e) {}
   o.remove();
 }
 function openVideo(s, i) {
@@ -404,6 +475,7 @@ function openVideo(s, i) {
 }
 
 function cardEl(s, onPick, small) {
+  if (s.song) return songCard(s, onPick, small);
   const t = tiers[s.tier];
   const c = document.createElement("div"); c.className = "card" + (onPick ? " pick" : "") + (small ? " small" : "");
   const stage = document.createElement("div"); stage.className = "stage";
@@ -443,7 +515,7 @@ function render() {
   $("pb").style.width = "0";
   if (view === "H") return home(m);
   if (view === "A") return admin(m);
-  if (view === "S" && W) return setup(m);
+  if (view === "S" && W) return W === COLE ? coleSetup(m) : setup(m);
   if (!hasW) return go("H");
   const total = Object.keys(skins).length, done = placed();
   $("pb").style.width = (done / total * 100) + "%";
@@ -461,15 +533,15 @@ function home(m) {
     const t = document.createElement("h3"); t.className = "sec"; t.textContent = title;
     const g = document.createElement("div"); g.className = "wgrid";
     keys.forEach(k => {
-      const sv = readSaved(k), total = Object.keys(activeSkins(k, sv ? sv.mode : "all")).length;
+      const sv = readSaved(k), total = Object.keys(activeSkins(k, sv ? sv.mode : "all", sv && sv.set)).length;
       const d = sv ? sv.ranked.reduce((n, x) => n + (Array.isArray(x) ? x.length : 1), 0) : 0;
       const b = document.createElement("button");
-      b.innerHTML = k.toUpperCase() + "<small>" + (sv ? d + " / " + total + " ranked" + (sv.mode === "premium" ? " (Premium+)" : "") + " · continue" : total + " " + (isWeapon(k) ? "skins" : "to rank") + " · start") + "</small>";
+      b.innerHTML = k.toUpperCase() + "<small>" + (sv ? d + " / " + total + " ranked" + (sv.mode === "premium" ? " (Premium+)" : "") + " · continue" : (k === COLE ? total + " songs in the catalog · choose & start" : total + " " + (isWeapon(k) ? "skins" : "to rank") + " · start")) + "</small>";
       b.onclick = () => pickWeapon(k); g.appendChild(b);
     });
     m.append(t, g);
   };
-  sec("Weapon skins", WEAPONS); sec("Maps & agents", ["Maps", "Agents"]);
+  sec("Weapon skins", WEAPONS); sec("Maps & agents", ["Maps", "Agents"]); sec("Music", [COLE]);
 }
 
 function rank(m, total, done) {
@@ -494,29 +566,39 @@ function rank(m, total, done) {
   $("cd").onclick = () => { decideOpen = !decideOpen; render(); };
   if (decideOpen) {
     const p = document.createElement("div"); p.className = "decide";
-    p.innerHTML = '<b>Can\u2019t pick between these two?</b>A tie gives both skins the same rank, so your ranking stays honest. Or get a different matchup and place this skin another way.<div class="tools" style="justify-content:center"><button id="ti">Call it a tie</button><button id="dm">Different matchup</button><button id="cx">Cancel</button></div>' + (S.hi - S.lo <= 1 ? '<div style="font-size:12px">No other matchup is possible for this skin right now, so choose a winner or call it a tie.</div>' : "");
+    p.innerHTML = '<b>Can\u2019t pick between these two?</b>A tie gives both ' + (W === COLE ? "songs" : "skins") + ' the same rank, so your ranking stays honest. Or get a different matchup and place this ' + itemOf(W) + ' another way.<div class="tools" style="justify-content:center"><button id="ti">Call it a tie</button><button id="dm">Different matchup</button><button id="cx">Cancel</button></div>' + (S.hi - S.lo <= 1 ? '<div style="font-size:12px">No other matchup is possible for this ' + itemOf(W) + ' right now, so choose a winner or call it a tie.</div>' : "");
     m.appendChild(p);
     $("ti").onclick = tie; $("dm").onclick = otherMatchup; $("cx").onclick = () => { decideOpen = false; render(); };
     $("dm").disabled = S.hi - S.lo <= 1;
     p.scrollIntoView({ block: "nearest" });
   }
   const h = document.createElement("div"); h.className = "hint";
-  h.textContent = (TOUCH ? "Tap the " + itemOf(W) + " you like more. Tap the small thumbnails to see other versions (swipe the strip for more)." : "Click the " + itemOf(W) + " you like more. Click the small thumbnails to see other versions.") + " Can\u2019t decide? Use the button above. You can stop anytime: your ranking is saved.";
+  h.textContent = (W === COLE ? (TOUCH ? "Tap the song you like more. " : "Click the song you like more. ") + "Need a refresher? Hit ▶ Listen on a card." : TOUCH ? "Tap the " + itemOf(W) + " you like more. Tap the small thumbnails to see other versions (swipe the strip for more)." : "Click the " + itemOf(W) + " you like more. Click the small thumbnails to see other versions.") + " Can\u2019t decide? Use the button above. You can stop anytime: your ranking is saved.";
   m.appendChild(h);
 }
 
 function list(m, total, done) {
   $("info").textContent = (S.mode === "premium" ? "Premium+ only · " : "") + done + " ranked, " + (total - done) + " still to place";
   const tools = document.createElement("div"); tools.className = "tools";
-  tools.innerHTML = '<button id="cp">Copy as text</button><button id="sh">Share top 10 image</button><button id="rs">Start over</button>';
+  tools.innerHTML = '<button id="cp">Copy as text</button><button id="sh">Share top 10 image</button>' + (W === COLE ? '<button id="cs">Change songs</button>' : "") + '<button id="rs">Start over</button>';
   m.appendChild(tools);
-  $("cp").onclick = () => navigator.clipboard.writeText(flat().map(e => (e.tied ? "T" : "") + e.rank + ". " + skins[e.id].name).join("\n")).then(() => $("cp").textContent = "Copied!");
+  $("cp").onclick = () => navigator.clipboard.writeText(flat().map(e => (e.tied ? "T" : "") + e.rank + ". " + skins[e.id].name + (W === COLE ? " (" + skins[e.id].album + ")" : "")).join("\n")).then(() => $("cp").textContent = "Copied!");
   $("rs").onclick = restart;
+  if (W === COLE) $("cs").onclick = () => go("S");
   $("sh").onclick = () => go("I"); $("sh").disabled = !S.ranked.length;
-  if (!S.ranked.length) m.insertAdjacentHTML("beforeend", '<div class="msg">Nothing ranked yet. Go pick some skins!</div>');
+  if (!S.ranked.length) m.insertAdjacentHTML("beforeend", '<div class="msg">Nothing ranked yet. Go pick some ' + (W === COLE ? "songs" : "skins") + '!</div>');
   flat().forEach(e => {
     const s = skins[e.id], t = tiers[s.tier], r = document.createElement("div"); r.className = "row";
     r.innerHTML = '<div class="n' + (e.tied ? ' t' : '') + '">' + (e.tied ? "T" : "") + e.rank + '</div><div></div><div><b></b><br><small></small></div><div></div>';
+    if (s.song) {
+      const im = songImg(s); im.className = "sq"; im.style.cssText = "width:50px;height:50px;object-fit:cover;border-radius:4px;margin:0 auto;display:block";
+      r.children[1].appendChild(im); r.children[1].style.textAlign = "center";
+      r.querySelector("b").textContent = s.name;
+      r.querySelector("small").textContent = (e.tied ? "Tied · " : "") + s.tag + (s.credit ? " · " + s.credit : "");
+      const lb = document.createElement("button"); lb.className = "pv"; lb.style.cssText = "margin:4px 0 0;display:inline-block"; lb.textContent = "▶ Listen";
+      lb.onclick = () => openListen(s); r.children[2].appendChild(lb);
+      m.appendChild(r); return;
+    }
     r.children[1].appendChild(imgEl(s.vars[0]));
     r.querySelector("b").textContent = s.name;
     r.querySelector("small").textContent = (e.tied ? "Tied · " : "") + (t ? t.name + " · " : (s.tag ? s.tag + " · " : "")) + s.vars.length + (s.kindWord || " color") + (s.vars.length > 1 ? "s" : "");
@@ -544,6 +626,7 @@ async function loadImg(v) {
 }
 
 async function renderCard(top) {
+  if (W === COLE) await Promise.all(top.map(sk => ensureArt(sk)));
   const imgs = await Promise.all(top.map(sk => loadImg(sk.vars[0])));
   const missing = imgs.filter(i => !i).length;
   const Wd = 1080, n = top.length, rowH = 114, gap = 8, y0 = 270, Hd = y0 + n * (rowH + gap) + 70;
@@ -555,8 +638,8 @@ async function renderCard(top) {
   x.fillStyle = "#ff4655"; x.fillRect(50, 70, 8, 160);
   x.textAlign = "left"; x.textBaseline = "alphabetic";
   x.fillStyle = "#ece8e1"; x.font = "800 80px " + F; x.fillText("MY TOP " + n, 80, 140);
-  x.fillStyle = "#ff4655"; x.font = "800 52px " + F; x.fillText(isWeapon(W) ? W.toUpperCase() + " SKINS" : W.toUpperCase(), 80, 200);
-  x.fillStyle = "#8b978f"; x.font = "600 22px " + F; x.fillText(!isWeapon(W) ? "MY RANKING" : S.mode === "premium" ? "PREMIUM+ RANKING" : "ALL SKINS RANKING", 80, 235);
+  x.fillStyle = "#ff4655"; x.font = "800 52px " + F; x.fillText(W === COLE ? "J. COLE SONGS" : isWeapon(W) ? W.toUpperCase() + " SKINS" : W.toUpperCase(), 80, 200);
+  x.fillStyle = "#8b978f"; x.font = "600 22px " + F; x.fillText(W === COLE ? "MY SONG RANKING" : !isWeapon(W) ? "MY RANKING" : S.mode === "premium" ? "PREMIUM+ RANKING" : "ALL SKINS RANKING", 80, 235);
   top.forEach((sk, i) => {
     const y = y0 + i * (rowH + gap), t = tiers[sk.tier];
     rr(50, y, 980, rowH, 10); x.fillStyle = i === 0 ? "#2a2a38" : "#1b2733"; x.fill();
@@ -567,22 +650,27 @@ async function renderCard(top) {
     x.textAlign = "left";
     const im = imgs[i];
     if (im) {
-      const bw = 400, bh = 96, k = Math.min(bw / im.width, bh / im.height), dw = im.width * k, dh = im.height * k;
+      const bw = sk.song ? 96 : 400, bh = 96, k = Math.min(bw / im.width, bh / im.height), dw = im.width * k, dh = im.height * k;
       x.drawImage(im, 190 + (bw - dw) / 2, y + 9 + (bh - dh) / 2, dw, dh);
     }
+    const tx = sk.song ? 310 : 620, tw = sk.song ? 700 : 380;
     let fs = 38; x.font = "800 " + fs + "px " + F;
-    while (x.measureText(sk.name).width > 380 && fs > 20) { fs--; x.font = "800 " + fs + "px " + F; }
-    x.fillStyle = "#ece8e1"; x.fillText(sk.name, 620, y + 60);
-    const lab = t ? t.name : (sk.tag || ""); if (lab) { x.fillStyle = t ? t.color : "#8b978f"; x.font = "700 22px " + F; x.fillText(lab.toUpperCase(), 620, y + 92); }
+    while (x.measureText(sk.name).width > tw && fs > 20) { fs--; x.font = "800 " + fs + "px " + F; }
+    x.fillStyle = "#ece8e1"; x.fillText(sk.name, tx, y + 60);
+    const lab = t ? t.name : (sk.tag || ""); if (lab) {
+      x.fillStyle = t ? t.color : "#8b978f"; let ls = 22; x.font = "700 " + ls + "px " + F;
+      while (x.measureText(lab.toUpperCase()).width > tw && ls > 12) { ls--; x.font = "700 " + ls + "px " + F; }
+      x.fillText(lab.toUpperCase(), tx, y + 92);
+    }
   });
   x.textAlign = "center"; x.fillStyle = "#8b978f"; x.font = "600 22px " + F;
-  x.fillText((isWeapon(W) ? W + " Skin Ranker" : W + " Ranker") + "  ·  " + new Date().toLocaleDateString(), Wd / 2, Hd - 26);
+  x.fillText((W === COLE ? "J. Cole Song Ranker" : isWeapon(W) ? W + " Skin Ranker" : W + " Ranker") + "  ·  " + new Date().toLocaleDateString(), Wd / 2, Hd - 26);
   return { canvas: c, missing };
 }
 
 function shareView(m, done) {
-  $("info").textContent = done ? "Top " + Math.min(10, done) + " share image" + (S.cur != null ? " (based on your ranking so far)" : "") : "Rank some skins first";
-  if (!done) { m.innerHTML = '<div class="msg">Rank at least one skin first.</div>'; return; }
+  $("info").textContent = done ? "Top " + Math.min(10, done) + " share image" + (S.cur != null ? " (based on your ranking so far)" : "") : "Rank some " + (W === COLE ? "songs" : "skins") + " first";
+  if (!done) { m.innerHTML = '<div class="msg">Rank at least one ' + itemOf(W) + ' first.</div>'; return; }
   sharePanel(m);
 }
 
@@ -595,12 +683,12 @@ function sharePanel(m) {
     box.innerHTML = "";
     canvas.className = "prev"; box.appendChild(canvas);
     const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
-    const fname = "my-top-" + top.length + "-" + W.toLowerCase() + ".png";
+    const fname = "my-top-" + top.length + "-" + W.toLowerCase().replace(/[^a-z0-9]+/g, "") + ".png";
     const bar = document.createElement("div"); bar.className = "tools"; bar.style.justifyContent = "center";
     bar.innerHTML = '<button id="dl">Download image</button><button id="ci">Copy image</button><button id="sx">Share…</button>';
     const st = document.createElement("div"); st.className = "hint"; st.style.minHeight = "18px";
     box.append(bar, st);
-    if (missing) st.textContent = missing + " skin picture(s) could not be loaded into the image (blocked by the image host), so only their names appear.";
+    if (missing) st.textContent = missing + " picture(s) could not be loaded into the image (blocked by the image host), so only their names appear.";
     $("dl").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; a.click(); st.textContent = "Download started."; };
     $("ci").onclick = async () => {
       try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); st.textContent = "Image copied! Paste it anywhere."; }
@@ -628,17 +716,18 @@ function admin(m) {
     $("pw").onkeydown = e => { if (e.key === "Enter") tryLogin(); };
     return;
   }
+  const AK = Object.keys(skinsBy).filter(k => k !== COLE);
   m.innerHTML = '<div class="tools"><input id="q" placeholder="Search by name…" style="flex:1;min-width:200px" autofocus><select id="wf"></select><button id="lo">Log out</button></div><div class="info" id="cnt"></div><div class="grid" id="gr"></div>';
-  $("wf").innerHTML = '<option value="">Everything</option>' + Object.keys(skinsBy).map(k => "<option>" + k + "</option>").join("");
+  $("wf").innerHTML = '<option value="">Everything</option>' + AK.map(k => "<option>" + k + "</option>").join("");
   const draw = () => {
     const q = $("q").value.trim().toLowerCase(), wf = $("wf").value, gr = $("gr");
     gr.innerHTML = "";
     let n = 0;
-    Object.keys(skinsBy).forEach(w => {
+    AK.forEach(w => {
       if (wf && wf !== w) return;
       Object.values(skinsBy[w]).filter(s => s.name.toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name)).forEach(s => { n++; if (n <= 200) gr.appendChild(cardEl(s, null, true)); });
     });
-    const tot = Object.values(skinsBy).reduce((a, o) => a + Object.keys(o).length, 0);
+    const tot = AK.reduce((a, k) => a + Object.keys(skinsBy[k]).length, 0);
     $("cnt").textContent = n + " result" + (n === 1 ? "" : "s") + (n > 200 ? " (showing the first 200, type to narrow down)" : "") + " · " + tot + " items loaded";
   };
   $("q").oninput = draw; $("wf").onchange = draw;
@@ -649,6 +738,7 @@ function admin(m) {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") { closeVideo(); return; }
   if (document.getElementById("vm")) return;
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (view !== "R" || !S || S.cur == null) return;
   const mid = pivot(), a = S.cur, b = S.ranked[mid][0];
   const left = flip ? b : a, right = flip ? a : b;
@@ -656,6 +746,378 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowRight") choose(right === a);
   else if (e.key === "z" && (e.ctrlKey || e.metaKey)) undo();
 });
+/* =====================================================================
+   J. COLE SONG RANKER
+   Catalog verified against Apple Music / Wikipedia / press coverage through Dec 16, 2026
+   (latest releases: The Fall-Off, Feb 2026 · 4 Your Eyez Only 10th Anniversary Edition, Dec 11, 2026).
+   Entry format:  "Title|credit|flags|year"   flags: s = intro/outro/interlude/skit · r = removed from streaming · b = bonus track
+   "@group-slug" re-uses a song that is already listed in another group (no duplicates: it is the same song everywhere it appears).
+   ===================================================================== */
+const CAT = [
+  { id: "cw", sec: "Studio albums", name: "Cole World: The Sideline Story", yr: 2011, items: [
+    "Intro||s", "Dollar and a Dream III", "Can't Get Enough|feat. Trey Songz", "Lights Please", "Interlude||s", "Sideline Story", "Mr. Nice Watch|feat. Jay-Z", "Cole World", "In the Morning|feat. Drake", "Lost Ones", "Nobody's Perfect|feat. Missy Elliott", "Never Told", "Rise and Shine", "God's Gift", "Breakdown", "Work Out||b", "Who Dat||b", "Daddy's Little Girl||b"] },
+  { id: "bs", sec: "Studio albums", name: "Born Sinner", yr: 2013, items: [
+    "Villuminati", "Kerney Sermon (Skit)||s", "Land of the Snakes", "Power Trip|feat. Miguel", "Mo Money (Interlude)||s", "Trouble", "Runaway", "She Knows|feat. Amber Coffman & Cults", "Rich Niggaz", "Where's Jermaine? (Skit)||s", "Forbidden Fruit|feat. Kendrick Lamar", "Chaining Day", "Ain't That Some Shit (Interlude)", "Crooked Smile|feat. TLC", "Let Nas Down", "Born Sinner|feat. James Fauntleroy"] },
+  { id: "fhd", sec: "Studio albums", name: "2014 Forest Hills Drive", yr: 2014, items: [
+    "Intro||s", "January 28th", "Wet Dreamz", "03' Adolescence", "A Tale of 2 Citiez", "Fire Squad", "St. Tropez", "G.O.M.D.", "No Role Modelz", "Hello", "Apparently", "Love Yourz", "Note to Self||s"] },
+  { id: "4y", sec: "Studio albums", name: "4 Your Eyez Only", yr: 2016, items: [
+    "For Whom the Bell Tolls", "Immortal", "Deja Vu", "Ville Mentality", "She's Mine Pt. 1", "Change", "Neighbors", "Foldin Clothes", "She's Mine Pt. 2", "4 Your Eyez Only"] },
+  { id: "kod", sec: "Studio albums", name: "KOD", yr: 2018, items: [
+    "Intro||s", "KOD", "Photograph", "The Cut Off|feat. kiLL edward", "ATM", "Motiv8", "Kevin's Heart", "BRACKETS", "Once an Addict (Interlude)", "FRIENDS|feat. kiLL edward", "Window Pain (Outro)", "1985 (Intro to The Fall Off)"] },
+  { id: "os", sec: "Studio albums", name: "The Off-Season", yr: 2021, items: [
+    "95 South", "Amari", "My Life|with 21 Savage & Morray", "Applying Pressure", "Punchin' the Clock", "100 Mil'|with Bas", "Pride Is the Devil|with Lil Baby", "Let Go My Hand|with Bas & 6LACK", "Interlude", "The Climb Back", "Close", "Hunger on Hillside|with Bas"] },
+  { id: "fo29", sec: "Studio albums", name: "The Fall-Off · Disc 29", short: "The Fall-Off", q: "The Fall-Off", yr: 2026, items: [
+    "29 Intro||s", "Two Six", "SAFETY", "Run a Train|with Future", "Poor Thang", "Legacy|with PJ", "Bunce Road Blues|with Future & Tems", "WHO TF IZ U", "Drum n Bass", "The Let Out", "Bombs in the Ville/Hit the Gas", "Lonely at the Top||b"] },
+  { id: "fo39", sec: "Studio albums", name: "The Fall-Off · Disc 39", short: "The Fall-Off", q: "The Fall-Off", yr: 2026, items: [
+    "39 Intro||s", "The Fall-Off Is Inevitable", "The Villest|with Erykah Badu", "Old Dog|with Petey Pablo", "Life Sentence", "Only You|with Burna Boy", "Man Up Above", "I Love Her Again", "What If|with Morray", "Quik Stop", "and the whole world is the Ville", "Ocean Way||b"] },
+
+  { id: "bsd", sec: "Bonus & anniversary editions", name: "Born Sinner · Deluxe bonus disc (Truly Yours 3)", short: "Born Sinner (Deluxe)", q: "Born Sinner", pref: "deluxe", yr: 2013, items: [
+    "Miss America", "New York Times|feat. 50 Cent & Bas", "Is She Gon Pop", "Niggaz Know", "Sparks Will Fly|feat. Jhené Aiko"] },
+  { id: "fhdx", sec: "Bonus & anniversary editions", name: "2014 Forest Hills Drive · 10th Anniversary bonus songs", short: "FHD 10th Anniversary", q: "2014 Forest Hills Drive (10 Year Anniversary Edition)", pref: "anniversary", yr: 2024, items: [
+    "Home Soon", "Die Together", "Judgement Day", "Winter Wonderland", "Keep Heaven Dancing", "Miles|feat. Bone Thugs-n-Harmony", "Black Man in Hollywood", "Obviously"] },
+  { id: "4yx", sec: "Bonus & anniversary editions", name: "4 Your Eyez Only · 10th Anniversary additions (Dec 2026)", short: "4YEO 10th Anniversary", q: "4 Your Eyez Only (10th Anniversary Edition)", pref: "10th anniversary", yr: 2026, items: [
+    "Everybody Dies", "False Prophets", "Live Long", "Javari", "Who Do You Love|feat. Kaye Fox"] },
+
+  { id: "cu", sec: "Mixtapes & EPs", name: "The Come Up", yr: 2007, items: [
+    "Intro||s", "The Come Up", "Simba", "Dollar and a Dream", "Carolina On My Mind|feat. Deacon", "College Boy", "Dead Presidents", "Get It", "Goin' Off", "Homecoming", "I'm the Man", "Lil' Ghetto Nigga", "Mighty Crazy", "Plain (Skit)||s", "Quote Me", "Rags to Riches (At the Beep)", "School Daze", "Split You Up", "Throw It Up", "Can't Cry"] },
+  { id: "wu", sec: "Mixtapes & EPs", name: "The Warm Up", yr: 2009, items: [
+    "Intro||s", "Welcome", "Dreams|feat. Brandon Hines", "Dead Presidents II", "Grown Simba", "@cw-lights-please", "Dollar and a Dream II", "I Get Up", "Just to Get By", "Can I Live", "The Badness|feat. Omen", "Knock Knock", "Get Away", "Til' Infinity", "Water Break (Interlude)||s", "Hold It Down", "Royal Flush", "Ladies|feat. Lee Fields & The Expressions", "Heartache", "Losing My Balance", "World Is Empty", "Last Call"] },
+  { id: "fnl", sec: "Mixtapes & EPs", name: "Friday Night Lights", yr: 2010, items: [
+    "Friday Night Lights (Intro)||s", "Too Deep for the Intro", "Before I'm Gone", "Back to the Topic (Freestyle)", "You Got It|feat. Wale", "Villematic", "Enchanted|with Omen", "Blow Up", "Higher", "@cw-in-the-morning", "2Face", "The Autograph", "Best Friend", "Premeditated Murder", "Cost Me a Lot", "Farewell", "Home for the Holidays", "Love Me Not", "See World", "Looking for Trouble|Kanye West feat. Pusha T, CyHi da Prynce, Big Sean"] },
+  { id: "ty", sec: "Mixtapes & EPs", name: "Truly Yours (EP)", short: "Truly Yours", q: "Truly Yours", yr: 2013, items: [
+    "Can I Holla At Ya", "Crunch Time", "Rise Above", "Tears for ODB", "Stay (2009)"] },
+  { id: "ty2", sec: "Mixtapes & EPs", name: "Truly Yours 2 (EP)", short: "Truly Yours 2", q: "Truly Yours 2", yr: 2013, items: [
+    "Cole Summer", "Kenny Lofton|feat. Young Jeezy", "Chris Tucker|feat. 2 Chainz", "Head Bussa", "Cousins|feat. Bas", "3 Wishes"] },
+  { id: "ls", sec: "Mixtapes & EPs", name: "Lewis Street (EP)", short: "Lewis Street", q: "Lewis Street", yr: 2020, items: ["Lion King on Ice", "@os-the-climb-back"] },
+  { id: "mdl", sec: "Mixtapes & EPs", name: "Might Delete Later", yr: 2024, items: [
+    "Pricey|with Ari Lennox feat. Young Dro & Gucci Mane", "Crocodile Tearz", "Ready '24|feat. Cam'ron", "H.Y.B.|with Bas & Central Cee", "Fever", "Huntin' Wabbitz", "Stickz n Stonez", "Pi|feat. Daylyt & Ab-Soul", "Stealth Mode|with Bas", "3001", "Trae the Truth in Ibiza", "7 Minute Drill||r"] },
+  { id: "bb", sec: "Mixtapes & EPs", name: "Birthday Blizzard '26 (EP)", short: "Birthday Blizzard '26", q: "Birthday Blizzard '26", yr: 2026, items: [
+    "Bronx Zoo Freestyle", "Golden Goose Freestyle", "Winter Storm Freestyle", "99 Build Freestyle"] },
+
+  { id: "sg", sec: "Singles & collabs", name: "Standalone singles & loose songs", short: "Single", per: true, yr: "2012–2025", items: [
+    "Grew Up Fast|||2012", "Black Friday|Alright remix||2015", "High for Hours|||2017", "Album of the Year (Freestyle)|||2018", "Shea Butter Baby|with Ari Lennox||2019", "Middle Child|||2019", "Snow on tha Bluff|||2020", "Your Heart|with Joyner Lucas||2021", "The Jackie|with Bas feat. Lil Tjay||2021", "Stressed|with Young Thug & T-Shyne||2021", "Procrastination (Broke)|||2023", "On the Street|with j-hope||2023", "The Secret Recipe|with Lil Yachty||2023", "Grippy|with Cash Cobain||2024", "Port Antonio|||2024", "Clouds|||2025"] },
+  { id: "dv3", sec: "Singles & collabs", name: "Revenge of the Dreamers III (Dreamville)", short: "Revenge of the Dreamers III", q: "Revenge of the Dreamers III", term: "Dreamville Revenge of the Dreamers III", va: true, yr: 2019, items: [
+    "@sg-middle-child", "Down Bad|with JID, Bas, EarthGang & Young Nudy", "Under the Sun|with Lute & DaBaby", "Oh Wow...Swerve|with Zoink Gang, Key! & Maxo Kream", "1993|with Buddy, Smino, Cozz, EarthGang & JID", "Rembrandt...Run It Back|with JID & Vince Staples", "Sunset|with Young Nudy", "Sacrifices|with EarthGang, Smino & Saba"] },
+  { id: "dd", sec: "Singles & collabs", name: "D-Day: A Gangsta Grillz Mixtape (Dreamville)", short: "D-Day", q: "D-Day: A Gangsta Grillz Mixtape", term: "Dreamville D-Day A Gangsta Grillz Mixtape", va: true, yr: 2022, items: [
+    "Stick|with JID feat. Kenny Mason & Sheck Wes", "Freedom of Speech|with Dreamville", "Heaven's EP|with Dreamville"] },
+
+  { id: "f1", sec: "Guest verses on other artists' songs", name: "Guest verses · 2009–2012", feat: true, per: true, yr: "2009–2012", items: [
+    "Rather Be with You (Vagina Is for Lovers)|Wale & Currensy||2009", "Beautiful Bliss|Wale & Melanie Fiona||2009", "Gladiators|B.o.B||2010", "Still the Hottest|Young Chris||2010", "Look in the Mirror (Remix)|Yo Gotti, Wale & Wiz Khalifa||2010", "Buyou|Keri Hilson||2010", "A Star Is Born|Jay-Z||2010", "All I Want Is You|Miguel||2010", "Just Begun|Reflection Eternal, Mos Def & Jay Electronica||2010", "Leave Me Alone|Kevin Cossom||2011", "S&M (Remix)|Rihanna||2011", "Champion (Remix)|Chipmunk & Chris Brown||2011", "Relaxation|Fashawn & Omen||2011", "Nothing for the Radio|Fashawn||2011", "Never Holdin' Me Back|Travis Barker||2011", "Killers|Alex Haldi||2011", "Let It Go|StartYourOwnRebellion||2011", "Fitted Cap|Wale, Rick Ross & Meek Mill||2011", "Pity|Voli & Omen||2011", "Undercover|DJ Drama & Chris Brown||2011", "Mama Told Me|Omen||2011", "World Premiere|Elite||2011", "Like It or Love It|Tinie Tempah & Wretch 32||2011", "Feel Love|Sean Garrett||2011", "Bad Girls Club|Wale||2011", "Trouble|Bei Maejor||2011", "Only Wanna Give It to You|Elle Varner||2011", "Party (Remix)|Beyoncé||2011", "Fly Together (Remix)|Red Café, Trey Songz & Wale||2012", "I'm On 2.0|Trae tha Truth & others||2012", "Let It Show|Tyga||2012", "Drank in My Cup (Remix)|Kirko Bangz||2012", "Roll Call|Trae tha Truth||2012", "Sound of Love|Voli||2012", "They Ready|DJ Khaled, Big K.R.I.T. & Kendrick Lamar||2012", "Love and War|Rita Ora||2012", "Green Ranger|Lil Wayne||2012", "24 Karats of Gold|Big Sean||2012", "Riggamuffin (Remix)|Selah Sue||2012", "Diamonds|French Montana & Rick Ross||2012", "Louis Vuitton|Fabolous||2012", "Pray|The Game & JMSN||2012", "This Time|Melanie Fiona||2012"] },
+  { id: "f2", sec: "Guest verses on other artists' songs", name: "Guest verses · 2013–2018", feat: true, per: true, yr: "2013–2018", items: [
+    "Maine on Fire|Funkmaster Flex||2013", "Lit|Bas & KQuick||2013", "Black Grammys|Wale, Rockie Fresh & Meek Mill||2013", "Hells Kitchen|DJ Khaled & Bas||2013", "T.K.O. (Black Friday Remix)|Justin Timberlake, A$AP Rocky & Pusha T||2013", "Acid Rain (Remix)|Alexis Jordan||2013", "Cold Blood|Yo Gotti & Canei Finch||2013", "Knock tha Hustle (Remix)|Cozz||2014", "My Nigga Just Made Bail|Bas||2014", "Animals (Remix)|Maroon 5||2014", "Vendetta|Elijah Blake||2014", "The Pessimist|Wale||2015", "Black Heaven|Boosie Badazz & Keyshia Cole||2015", "Warm Enough|Chance the Rapper & Noname||2015", "Children of Men|Trae tha Truth||2015", "Planez|Jeremih||2015", "No Sleeep|Janet Jackson||2015", "Night Job|Bas||2016", "Can't Call It|Spillage Village, EarthGang, JID & Bas||2016", "Jermaine's Interlude|DJ Khaled||2016", "Legendary|Joey Bada$$||2017", "AfricAryan|Logic & Neil deGrasse Tyson||2017", "American Dream|Jeezy & Kendrick Lamar||2017", "Tribe|Bas||2018", "Off Deez|JID||2018", "Boblo Boat|Royce da 5'9\"||2018", "Sojourner|Rapsody||2018", "Come Through and Chill|Miguel & Salaam Remi||2018", "Zendaya|Cozz||2018", "OSOM|Jay Rock||2018", "Pretty Little Fears|6lack||2018", "My Boy (Freestyle)|Wale||2018", "Say Na|Moneybagg Yo||2018", "Trippy|Anderson .Paak||2018", "A Lot|21 Savage||2018"] },
+  { id: "f3", sec: "Guest verses on other artists' songs", name: "Guest verses · 2019–2026", feat: true, per: true, yr: "2019–2026", items: [
+    "How Did I Get Here|Offset||2019", "Purple Emoji|Ty Dolla $ign||2019", "The London|Young Thug & Travis Scott||2019", "Family and Loyalty|Gang Starr||2019", "Jodeci Freestyle|Drake||2019", "Prove It|Big K.R.I.T.||2019", "Poke It Out|Wale||2021", "Johnny P's Caddy|Benny the Butcher||2022", "Scared Money|YG & Moneybagg Yo||2022", "London|Bia||2022", "90 Proof|Smino||2022", "Waterboyz|EarthGang & JID||2022", "Adonis Interlude (The Montage)|Creed III soundtrack||2023", "To Summer, from Cole – Audio Hug|Summer Walker||2023", "Thanks|Burna Boy||2023", "All My Life|Lil Durk||2023", "There I Go|Gucci Mane & Mike WiLL Made-It||2023", "Passport Bros|Bas||2023", "First Person Shooter|Drake||2023", "Evil Ways|Drake||2023", "Let Me Calm Down|Nicki Minaj||2023", "Home Alone|Bas||2023", "Paper Cuts|Bas||2023", "Red Leather|Future & Metro Boomin||2024", "Free Fall|Tems||2024", "Ruby Rosary|A$AP Rocky||2024", "A Plate of Collard Greens|Daylyt||2024", "Blow for Blow|Tee Grizzley||2024", "OFG!|Mike WiLL Made-It||2026", "Mighty Mouse|PFG||2026", "Whole House|PFG||2026", "Twins Forever (Remix)|PFG||2026"] }
+];
+const SECS = ["Studio albums", "Bonus & anniversary editions", "Mixtapes & EPs", "Singles & collabs", "Guest verses on other artists' songs"];
+const SEC_NOTE = {
+  "Studio albums": "The 7 studio albums, The Fall-Off split by disc.",
+  "Bonus & anniversary editions": "Extra songs from deluxe / anniversary editions.",
+  "Mixtapes & EPs": "Earlier tapes, EPs and Might Delete Later. Lots of deep cuts.",
+  "Singles & collabs": "Standalone releases plus Dreamville group projects.",
+  "Guest verses on other artists' songs": "Off by default. Songs by other artists that feature J. Cole."
+};
+let GB = {}, GL = [];
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function buildCole() {
+  GB = {}; GL = []; const all = {}, refs = [];
+  CAT.forEach(g => {
+    const G = { id: g.id, sec: g.sec, name: g.name, short: g.short || g.name, yr: g.yr, q: g.q || g.name, pref: g.pref || "", term: g.term || "", va: !!g.va, per: !!g.per, feat: !!g.feat, ids: [] };
+    g.items.forEach(raw => {
+      if (raw[0] === "@") { refs.push([G, raw.slice(1)]); return; }
+      const p = raw.split("|"), title = p[0], credit = p[1] || "", flags = p[2] || "", yr = p[3] || g.yr;
+      const id = g.id + "-" + slug(title);
+      all[id] = {
+        id, name: title, tier: null, weapon: COLE, song: true, g: g.id, album: G.short, yr,
+        credit: G.feat ? "Guest verse · " + credit : credit, host: G.feat ? credit : "",
+        skit: flags.includes("s"), removed: flags.includes("r"), bonus: flags.includes("b"),
+        vars: [{ name: "Cover", img: "", alt: null, video: null }], video: null,
+        tag: G.feat ? "Guest verse · " + yr : G.per ? G.short + " · " + yr : G.short + " · " + yr, also: []
+      };
+      G.ids.push(id);
+    });
+    GB[g.id] = G; GL.push(G);
+  });
+  refs.forEach(([G, id]) => { if (all[id]) { G.ids.push(id); all[id].also.push(G.id); } });
+  skinsBy[COLE] = all;
+}
+
+/* ---------- artwork + audio lookup (Apple iTunes Search API, Deezer as backup; no API keys needed) ---------- */
+const nk = t => (t || "").toLowerCase().replace(/\(.*?\)|\[.*?\]/g, "").replace(/\s-\s(single|ep)\s*$/, "").replace(/[^a-z0-9]+/g, "");
+let ART = {}; try { ART = JSON.parse(localStorage.getItem("jcoleArtV1") || "{}"); } catch (e) {}
+const saveArt = () => { try { localStorage.setItem("jcoleArtV1", JSON.stringify(ART)); } catch (e) {} };
+const big = u => (u || "").replace(/\d+x\d+(bb)?(-\d+)?\.(jpg|png)/, "600x600bb.jpg");
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = "jc" + Math.random().toString(36).slice(2), s = document.createElement("script");
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej(0); }, 9000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej(0); };
+    s.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb; document.head.appendChild(s);
+  });
+}
+async function itunes(kind, params) {
+  const url = "https://itunes.apple.com/" + kind + "?" + new URLSearchParams(Object.assign({ country: "us" }, params));
+  try { const r = await fetch(url); if (!r.ok) throw 0; return (await r.json()).results || []; }
+  catch (e) { try { return (await jsonp(url)).results || []; } catch (e2) { return null; } }
+}
+async function deezer(path, q) {
+  try { const d = await jsonp("https://api.deezer.com/" + path + "?q=" + encodeURIComponent(q) + "&limit=15&output=jsonp"); return (d && d.data) || []; } catch (e) { return null; }
+}
+let LOOK = null;
+const lookupAlbums = () => LOOK || (LOOK = itunes("lookup", { id: "73705833", entity: "album", limit: "200" }).then(r => r ? r.filter(x => x.collectionName) : null));
+function pickAlbum(pool, G) {
+  const want = nk(G.q), c = pool.filter(x => nk(x.collectionName) === want);
+  if (!c.length) return null;
+  if (G.pref) { const p = c.find(x => new RegExp(G.pref, "i").test(x.collectionName)); if (p) return p; }
+  else { const p = c.find(x => !/anniversary|deluxe|collector|expanded|remix|live/i.test(x.collectionName)); if (p) return p; }
+  return c[0];
+}
+const gpend = {};
+function groupArt(G) {
+  const k = "g:" + G.id;
+  if (ART[k]) return Promise.resolve(ART[k]);
+  if (gpend[k]) return gpend[k];
+  return gpend[k] = (async () => {
+    let u = null;
+    const lk = G.va ? null : await lookupAlbums();
+    if (lk) { const a = pickAlbum(lk, G); if (a) u = big(a.artworkUrl100); }
+    if (!u) {
+      const r = await itunes("search", { term: G.term || "J. Cole " + G.q, entity: "album", limit: "25" });
+      if (r) { const a = pickAlbum(r.filter(x => G.va ? /dreamville|j\.? ?cole/i.test(x.artistName) : /cole/i.test(x.artistName)), G); if (a) u = big(a.artworkUrl100); }
+    }
+    if (!u) {
+      const r = await deezer("search/album", G.va ? G.q : 'artist:"j. cole" album:"' + G.q.replace(/"/g, "") + '"');
+      if (r) { const a = r.find(x => nk(x.title) === nk(G.q)); if (a) u = a.cover_xl || a.cover_big; }
+    }
+    if (u) { ART[k] = u; saveArt(); } else delete gpend[k];
+    return u;
+  })();
+}
+const TRK = {};
+function findTrack(s) {
+  if (TRK[s.id]) return TRK[s.id];
+  return TRK[s.id] = (async () => {
+    const G = GB[s.g], want = nk(s.name);
+    const hosts = s.host ? s.host.toLowerCase().replace(/ & /g, ",").split(",").map(x => x.trim().replace(/[^a-z0-9$ ]/g, "").slice(0, 6)).filter(Boolean) : [];
+    const term = (hosts.length ? s.host.split(/,| & /)[0] + " " : "J. Cole ") + s.name;
+    const r = await itunes("search", { term, entity: "song", limit: "25" });
+    let best = null;
+    if (r) {
+      const named = r.filter(x => nk(x.trackName) === want);
+      const byArtist = named.filter(x => hosts.length ? hosts.some(h => (x.artistName + " " + x.trackName).toLowerCase().includes(h)) : G.va ? true : /cole/i.test(x.artistName));
+      const c = byArtist.length ? byArtist : (hosts.length ? named : []);
+      best = c.find(x => nk(x.collectionName) === nk(G.q) && (!G.pref || new RegExp(G.pref, "i").test(x.collectionName)))
+        || (G.pref ? c.find(x => new RegExp(G.pref, "i").test(x.collectionName)) : null)
+        || c.find(x => !/anniversary|deluxe|remix|live|clean|version/i.test(x.collectionName)) || c[0] || null;
+      if (best) return { preview: best.previewUrl || "", art: big(best.artworkUrl100), url: best.trackViewUrl || "" };
+    }
+    const d = await deezer("search/track", s.name + " " + (hosts.length ? s.host.split(/,| & /)[0] : "j. cole"));
+    if (d) {
+      const c = d.filter(x => nk(x.title) === want && (hosts.length || /cole/i.test(x.artist && x.artist.name)));
+      const x = c[0]; if (x) return { preview: x.preview || "", art: (x.album && (x.album.cover_xl || x.album.cover_big)) || "", url: x.link || "" };
+    }
+    if (r === null && d === null) delete TRK[s.id];
+    return null;
+  })();
+}
+function ensureArt(s) {
+  const v = s.vars[0];
+  if (v.img) return Promise.resolve(v.img);
+  if (v.p) return v.p;
+  const G = GB[s.g];
+  return v.p = (async () => {
+    let u = null;
+    if (!G.per) u = await groupArt(G);
+    else { const t = await findTrack(s); u = t && t.art; }
+    if (!u) u = tile(s);
+    v.img = u; return u;
+  })();
+}
+function tile(s) {
+  const G = (s && GB[s.g]) || { id: "x", name: "J. Cole" };
+  let h = 0; for (const ch of G.id) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  const words = (G.short || G.name).replace(/&/g, "and").replace(/[<>"']/g, "").split(" "), lines = [""];
+  words.forEach(w => { if ((lines[lines.length - 1] + " " + w).trim().length > 16) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + " " + w).trim(); });
+  const tx = lines.slice(0, 4).map((l, i) => '<text x="150" y="' + (150 + i * 26) + '" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#ece8e1" text-anchor="middle">' + l + '</text>').join("");
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',40%,30%)"/><stop offset="1" stop-color="hsl(' + ((h + 50) % 360) + ',45%,13%)"/></linearGradient></defs><rect width="300" height="300" fill="url(#g)"/><text x="150" y="92" font-family="Arial,sans-serif" font-weight="800" font-size="30" fill="#ff4655" text-anchor="middle" letter-spacing="3">J. COLE</text>' + tx + '</svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function songImg(s) {
+  const i = document.createElement("img"), v = s.vars[0];
+  i.alt = ""; i.referrerPolicy = "no-referrer"; i.src = v.img || tile(s);
+  if (!v.img) ensureArt(s).then(u => { if (u && i.src !== u) i.src = u; });
+  i.onerror = () => { i.onerror = null; i.src = tile(s); };
+  return i;
+}
+function songCard(s, onPick, small) {
+  const c = document.createElement("div"); c.className = "card song" + (onPick ? " pick" : "") + (small ? " small" : "");
+  const st = document.createElement("div"); st.className = "stage"; st.appendChild(songImg(s));
+  const nm = document.createElement("div"); nm.className = "name"; nm.textContent = s.name;
+  const sub = document.createElement("div"); sub.className = "sub"; sub.textContent = s.credit || "";
+  const tr = document.createElement("div"); tr.className = "tier"; tr.textContent = s.tag;
+  const b = document.createElement("button"); b.className = "pv"; b.textContent = "▶ Listen";
+  b.onclick = e => { e.stopPropagation(); openListen(s); };
+  c.append(st, nm, sub, tr, b);
+  if (onPick) c.onclick = onPick;
+  return c;
+}
+async function openListen(s) {
+  closeVideo();
+  const o = document.createElement("div"); o.id = "vm"; o.className = "vmodal";
+  o.innerHTML = '<div class="vbox"><div class="vh"><b></b><button id="vx">✕ Close</button></div><img class="lcov" alt=""><audio controls playsinline style="display:none"></audio><div class="vnote">Finding a preview…</div><div class="lbtns"></div></div>';
+  const note = o.querySelector(".vnote"), au = o.querySelector("audio"), cov = o.querySelector(".lcov"), lb = o.querySelector(".lbtns");
+  o.querySelector("b").textContent = s.name + " · " + s.album;
+  cov.src = s.vars[0].img || tile(s);
+  const q = encodeURIComponent((s.host ? "" : "J. Cole ") + s.name + (s.host ? " J. Cole" : ""));
+  const link = (t, u) => { const a = document.createElement("a"); a.textContent = t; a.href = u; a.target = "_blank"; a.rel = "noopener"; lb.appendChild(a); return a; };
+  link("▶ Full song on YouTube", "https://www.youtube.com/results?search_query=" + q);
+  link("Spotify", "https://open.spotify.com/search/" + q);
+  o.onclick = e => { if (e.target === o) closeVideo(); };
+  o.querySelector("#vx").onclick = closeVideo;
+  document.body.appendChild(o);
+  let sv = { v: 0.5, m: false };
+  try { const r = JSON.parse(localStorage.getItem("skinRankerVolume")); if (r && typeof r.v === "number") sv = r; } catch (e) {}
+  au.volume = Math.min(1, Math.max(0, sv.v)); au.muted = !!sv.m;
+  au.onvolumechange = () => { try { localStorage.setItem("skinRankerVolume", JSON.stringify({ v: au.volume, m: au.muted })); } catch (e) {} };
+  ensureArt(s).then(u => { if (document.body.contains(o) && u) cov.src = u; });
+  const t = await findTrack(s);
+  if (!document.body.contains(o)) return;
+  if (t && t.url) link("Apple Music", t.url);
+  if (t && t.preview) {
+    au.style.display = "block"; au.src = t.preview;
+    note.textContent = "30-second preview. Use the buttons below for the full song.";
+    au.onerror = () => { au.style.display = "none"; note.textContent = "The preview couldn’t be played. Use the buttons below for the full song."; };
+    const pr = au.play(); if (pr && pr.catch) pr.catch(() => {});
+  } else {
+    note.textContent = t === null && !navigator.onLine ? "You appear to be offline. Use the buttons below when you’re back online." : "No preview clip was found for this one" + (s.removed ? " (Cole removed it from streaming services)" : "") + ". Use the buttons below to find the full song.";
+  }
+}
+
+/* ---------- song-selection screen ---------- */
+const PRESETS = [
+  ["Studio albums", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39"]],
+  ["Studio + bonus editions", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx"]],
+  ["Modern era (KOD → now)", ["kod", "os", "mdl", "bb", "fo29", "fo39", "4yx"]],
+  ["Albums + mixtapes & EPs", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb"]],
+  ["All his own music", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb", "sg", "dv3", "dd"]],
+  ["Literally everything", GL_ALL()]
+];
+function GL_ALL() { return CAT.map(g => g.id); }
+const idsOf = gids => { const o = new Set(); gids.forEach(g => GB[g] && GB[g].ids.forEach(id => o.add(id))); return o; };
+let CS = null;
+const SONGS = () => skinsBy[COLE];
+function loadCS() {
+  let raw = null; try { raw = JSON.parse(localStorage.getItem("jcoleSetupV1")); } catch (e) {}
+  const ex = readSaved(COLE), all = SONGS();
+  let picked, skits = false;
+  if (ex && ex.set) { picked = ex.set; skits = picked.some(id => all[id] && all[id].skit); }
+  else if (raw && raw.picked) { picked = raw.picked; skits = !!raw.skits; }
+  else picked = [...idsOf(PRESETS[0][1])];
+  CS = { picked: new Set(picked.filter(id => all[id])), skits, open: new Set(), q: "" };
+}
+const saveCS = () => { try { localStorage.setItem("jcoleSetupV1", JSON.stringify({ picked: [...CS.picked], skits: CS.skits })); } catch (e) {} };
+const eligible = id => CS.skits || !SONGS()[id].skit;
+const finalIds = () => [...CS.picked].filter(id => SONGS()[id] && eligible(id));
+function estPicks(n) { let t = 0; for (let k = 1; k < n; k++) t += Math.ceil(Math.log2(k + 1)); return t; }
+
+function coleSetup(m) {
+  $("info").textContent = "Choose which songs to rank";
+  if (!CS) loadCS();
+  const has = !!(S && S.set);
+  const root = document.createElement("div"); root.className = "cs";
+  root.innerHTML = '<h2>Which J. Cole songs do you want to rank?</h2><div class="lead">Tick whole albums in one click, or open any group to pick individual songs. Your choices are saved.</div><div class="lead" style="margin:6px 0 0">Quick picks:</div><div class="chips" id="cp"></div><div class="ctl"><label><input type="checkbox" id="sk"> Include intros, outros, interludes &amp; skits</label><input type="search" id="fq" placeholder="Find a song…"></div><div id="cgs"></div><div class="note">Catalog checked against Apple Music, Wikipedia and press coverage as of Dec 16, 2026, including The Fall-Off (Feb 2026), Birthday Blizzard \u201926 and the 4 Your Eyez Only 10th Anniversary Edition (Dec 11, 2026). A song that appears on several projects is listed once and counts once; it shows up in every project it belongs to. “7 Minute Drill” is included even though Cole pulled it from streaming. Songs where J. Cole only appears as a guest are in the last section and off by default.</div><div class="cbar"><div class="cn"><b id="cn1"></b><small id="cn2"></small></div>' + (has ? '<button id="bk">Back</button>' : "") + '<button class="go" id="go"></button></div>';
+  m.appendChild(root);
+  const chips = root.querySelector("#cp");
+  PRESETS.forEach(([t, gids]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { CS.picked = new Set(idsOf(gids)); saveCS(); draw(); }; chips.appendChild(b); });
+  const cl = document.createElement("button"); cl.textContent = "Clear all"; cl.onclick = () => { CS.picked = new Set(); saveCS(); draw(); }; chips.appendChild(cl);
+  const sk = root.querySelector("#sk"); sk.checked = CS.skits; sk.onchange = () => { CS.skits = sk.checked; saveCS(); draw(); };
+  const fq = root.querySelector("#fq"); fq.value = CS.q; fq.oninput = () => { CS.q = fq.value.trim(); draw(true); };
+  if (has) root.querySelector("#bk").onclick = () => go("L");
+  root.querySelector("#go").onclick = startCole;
+
+  function setGroup(G, on) { G.ids.filter(eligible).forEach(id => on ? CS.picked.add(id) : CS.picked.delete(id)); saveCS(); }
+  function groupEl(G, q) {
+    const vis = q ? G.ids.filter(id => (SONGS()[id].name + " " + SONGS()[id].credit + " " + G.name).toLowerCase().includes(q)) : G.ids;
+    if (q && !vis.length) return null;
+    const elig = G.ids.filter(eligible), sel = elig.filter(id => CS.picked.has(id)).length;
+    const open = CS.open.has(G.id) || !!q;
+    const el = document.createElement("div"); el.className = "cg" + (open ? " open" : "") + (sel ? " has" : "");
+    const hd = document.createElement("div"); hd.className = "cgh";
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = elig.length > 0 && sel === elig.length; cb.indeterminate = sel > 0 && sel < elig.length; cb.disabled = !elig.length;
+    cb.onclick = e => { e.stopPropagation(); setGroup(G, sel !== elig.length); draw(); };
+    const cv = document.createElement("img"); cv.className = "cv"; cv.alt = ""; cv.referrerPolicy = "no-referrer";
+    const first = SONGS()[G.ids[0]];
+    cv.src = ART["g:" + G.id] || tile(first);
+    if (!G.per && !ART["g:" + G.id]) groupArt(G).then(u => { if (u) cv.src = u; });
+    cv.onerror = () => { cv.onerror = null; cv.src = tile(first); };
+    const tt = document.createElement("div"); tt.innerHTML = '<div class="t"></div><div class="m"></div>';
+    tt.querySelector(".t").textContent = G.name;
+    const skitN = G.ids.filter(id => SONGS()[id].skit).length;
+    tt.querySelector(".m").textContent = G.yr + " · " + G.ids.length + " song" + (G.ids.length === 1 ? "" : "s") + (skitN && !CS.skits ? " (" + skitN + " intro/skit hidden)" : "");
+    const ct = document.createElement("div"); ct.className = "ct"; ct.innerHTML = "<b>" + sel + "</b> / " + elig.length + " selected";
+    const ar = document.createElement("div"); ar.className = "ar"; ar.textContent = "▸";
+    hd.append(cb, cv, tt, ct, ar);
+    hd.onclick = () => { if (CS.q) return; if (CS.open.has(G.id)) CS.open.delete(G.id); else CS.open.add(G.id); draw(); };
+    el.appendChild(hd);
+    if (open) {
+      const body = document.createElement("div"); body.className = "cgb";
+      const acts = document.createElement("div"); acts.className = "acts";
+      const a1 = document.createElement("button"); a1.textContent = "Select all"; a1.onclick = () => { setGroup(G, true); draw(); };
+      const a2 = document.createElement("button"); a2.textContent = "Select none"; a2.onclick = () => { setGroup(G, false); draw(); };
+      acts.append(a1, a2); body.appendChild(acts);
+      const sl = document.createElement("div"); sl.className = "sl";
+      vis.forEach(id => {
+        const s = SONGS()[id], dim = !eligible(id);
+        const lab = document.createElement("label"); if (dim) lab.className = "dim";
+        const c2 = document.createElement("input"); c2.type = "checkbox"; c2.checked = CS.picked.has(id) && !dim; c2.disabled = dim;
+        c2.onchange = () => { if (c2.checked) CS.picked.add(id); else CS.picked.delete(id); saveCS(); draw(true); };
+        const sp = document.createElement("span"); sp.textContent = s.name;
+        const notes = [s.credit && !G.feat ? s.credit : (G.feat ? s.credit.replace("Guest verse · ", "on ") : ""), s.skit ? "intro / interlude / skit" : "", s.removed ? "removed from streaming" : "", s.bonus ? "bonus track" : "", s.g !== G.id ? "also on " + GB[s.g].short : "", s.also.length && s.g === G.id ? "also on " + s.also.map(x => GB[x].short).join(", ") : ""].filter(Boolean).join(" · ");
+        if (notes) { const sm = document.createElement("small"); sm.textContent = notes; sp.appendChild(sm); }
+        lab.append(c2, sp); sl.appendChild(lab);
+      });
+      body.appendChild(sl); el.appendChild(body);
+    }
+    return el;
+  }
+  function draw(keepFocus) {
+    const y = window.scrollY, q = CS.q.toLowerCase(), box = root.querySelector("#cgs");
+    box.innerHTML = "";
+    SECS.forEach(sec => {
+      const gs = GL.filter(g => g.sec === sec), els = gs.map(g => [g, groupEl(g, q)]).filter(x => x[1]);
+      if (!els.length) return;
+      const h = document.createElement("div"); h.className = "csec";
+      const hl = document.createElement("div"); hl.innerHTML = "<span></span><br><small style='letter-spacing:0;text-transform:none;font-size:12px'></small>";
+      hl.children[0].textContent = sec; hl.querySelector("small").textContent = SEC_NOTE[sec];
+      const bt = document.createElement("div"); bt.style.cssText = "display:flex;gap:6px";
+      const on = document.createElement("button"), off = document.createElement("button");
+      on.textContent = "All"; off.textContent = "None";
+      on.onclick = () => { gs.forEach(g => setGroup(g, true)); draw(); }; off.onclick = () => { gs.forEach(g => setGroup(g, false)); draw(); };
+      bt.append(on, off); h.append(hl, bt); box.appendChild(h);
+      els.forEach(([g, e]) => box.appendChild(e));
+    });
+    if (!box.children.length) box.innerHTML = '<div class="msg" style="padding:30px">No songs match “' + CS.q.replace(/[<>&]/g, "") + '”.</div>';
+    const n = finalIds().length, p = estPicks(n);
+    root.querySelector("#cn1").textContent = n + " song" + (n === 1 ? "" : "s") + " selected";
+    root.querySelector("#cn2").textContent = n > 1 ? "about " + p + " picks (roughly " + Math.max(1, Math.round(p * 4 / 60)) + " min)" : "pick at least 2 songs";
+    const g = root.querySelector("#go"); g.textContent = has ? "Update my ranking" : "Start ranking"; g.disabled = n < 2;
+    window.scrollTo(0, y);
+  }
+  draw();
+}
+
+function startCole() {
+  const ids = finalIds();
+  if (ids.length < 2) return;
+  saveCS();
+  if (S && S.set) {
+    const keep = new Set(ids), lost = S.ranked.flat().filter(id => !keep.has(id)).length;
+    if (lost && !confirm(lost + " song" + (lost === 1 ? " that you already ranked is" : "s that you already ranked are") + " no longer selected and will be removed from your ranking. Continue?")) return;
+    S.set = ids; S.hist = []; normalize(true); advance(); save(); go("R");
+  } else startRanking("cole", ids);
+}
 
 load();
 </script>
