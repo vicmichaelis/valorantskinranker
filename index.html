@@ -113,7 +113,12 @@ main{max-width:1300px;margin:0 auto;padding:10px 20px 40px}
 .sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 14px}
 .sl label{display:flex;gap:8px;align-items:flex-start;padding:5px 4px;border-radius:4px;font-size:14px;cursor:pointer;line-height:1.25}
 .sl label:hover{background:#22303d}
-.sl label.dim{opacity:.4;cursor:default}
+.sl label.dim{opacity:.55}
+.sl .dischead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:10px 4px 4px;padding-bottom:4px;border-bottom:1px solid #2c3a48}
+.sl .discbox{border:1px solid #2c3a48;background:rgba(255,255,255,.03);border-radius:8px;padding:8px 10px 6px;margin:0 0 18px}
+.sl .discbox:last-child{margin-bottom:4px}
+.sl .discbox{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 14px}
+.sl .discbox .dischead{grid-column:1/-1;margin:0 0 6px}
 .sl small{color:var(--mut);font-size:11px;display:block}
 .sl input{margin-top:1px;width:17px;height:17px;padding:0;accent-color:var(--red);flex:none}
 .cbar{position:sticky;bottom:0;z-index:20;margin:18px -20px 0;padding:10px 20px;background:rgba(15,25,35,.96);border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
@@ -173,7 +178,7 @@ input,select{font-size:16px}
 .cgh{grid-template-columns:22px 44px 1fr 18px;gap:8px;padding:8px}
 .cgh .cv{width:44px;height:44px}
 .cgh .ct{display:none}
-.sl{grid-template-columns:1fr}
+.sl,.sl .discbox{grid-template-columns:1fr}
 .cbar{margin:14px -10px 0;padding:8px 10px;bottom:calc(56px + env(safe-area-inset-bottom))}
 .cbar button.go{padding:10px 18px}
 }
@@ -763,14 +768,14 @@ const CAT = [
   { id: "4y", sec: "Studio albums", name: "4 Your Eyez Only", yr: 2016, items: [
     "For Whom the Bell Tolls", "Immortal", "Deja Vu", "Ville Mentality", "She's Mine Pt. 1", "Change", "Neighbors", "Foldin Clothes", "She's Mine Pt. 2", "4 Your Eyez Only"] },
   { id: "kod", sec: "Studio albums", name: "KOD", yr: 2018, items: [
-    "Intro||s", "KOD", "Photograph", "The Cut Off|feat. kiLL edward", "ATM", "Motiv8", "Kevin's Heart", "BRACKETS", "Once an Addict (Interlude)", "FRIENDS|feat. kiLL edward", "Window Pain (Outro)", "1985 (Intro to The Fall Off)"] },
+    "Intro||s", "KOD", "Photograph", "The Cut Off|feat. kiLL edward", "ATM", "Motiv8", "Kevin's Heart", "BRACKETS", "Once an Addict (Interlude)||s", "FRIENDS|feat. kiLL edward", "Window Pain (Outro)||s", "1985 (Intro to The Fall Off)"] },
   { id: "os", sec: "Studio albums", name: "The Off-Season", yr: 2021, items: [
-    "95 South", "Amari", "My Life|with 21 Savage & Morray", "Applying Pressure", "Punchin' the Clock", "100 Mil'|with Bas", "Pride Is the Devil|with Lil Baby", "Let Go My Hand|with Bas & 6LACK", "Interlude", "The Climb Back", "Close", "Hunger on Hillside|with Bas"] },
-  { id: "fo29", sec: "Studio albums", name: "The Fall-Off · Disc 29", short: "The Fall-Off", q: "The Fall-Off", yr: 2026, items: [
-    "29 Intro||s", "Two Six", "SAFETY", "Run a Train|with Future", "Poor Thang", "Legacy|with PJ", "Bunce Road Blues|with Future & Tems", "WHO TF IZ U", "Drum n Bass", "The Let Out", "Bombs in the Ville/Hit the Gas", "Lonely at the Top||b"] },
-  { id: "fo39", sec: "Studio albums", name: "The Fall-Off · Disc 39", short: "The Fall-Off", q: "The Fall-Off", yr: 2026, items: [
+    "95 South", "Amari", "My Life|with 21 Savage & Morray", "Applying Pressure", "Punchin' the Clock", "100 Mil'|with Bas", "Pride Is the Devil|with Lil Baby", "Let Go My Hand|with Bas & 6LACK", "Interlude||s", "The Climb Back", "Close", "Hunger on Hillside|with Bas"] },
+  { id: "fo", sec: "Studio albums", name: "The Fall-Off", short: "The Fall-Off", q: "The Fall-Off", yr: 2026, items: [
+    "#Disc 29|fo29",
+    "29 Intro||s", "Two Six", "SAFETY", "Run a Train|with Future", "Poor Thang", "Legacy|with PJ", "Bunce Road Blues|with Future & Tems", "WHO TF IZ U", "Drum n Bass", "The Let Out", "Bombs in the Ville/Hit the Gas", "Lonely at the Top||b",
+    "#Disc 39|fo39",
     "39 Intro||s", "The Fall-Off Is Inevitable", "The Villest|with Erykah Badu", "Old Dog|with Petey Pablo", "Life Sentence", "Only You|with Burna Boy", "Man Up Above", "I Love Her Again", "What If|with Morray", "Quik Stop", "and the whole world is the Ville", "Ocean Way||b"] },
-
   { id: "bsd", sec: "Bonus & anniversary editions", name: "Born Sinner · Deluxe bonus disc (Truly Yours 3)", short: "Born Sinner (Deluxe)", q: "Born Sinner", pref: "deluxe", yr: 2013, items: [
     "Miss America", "New York Times|feat. 50 Cent & Bas", "Is She Gon Pop", "Niggaz Know", "Sparks Will Fly|feat. Jhené Aiko"] },
   { id: "fhdx", sec: "Bonus & anniversary editions", name: "2014 Forest Hills Drive · 10th Anniversary bonus songs", short: "FHD 10th Anniversary", q: "2014 Forest Hills Drive (10 Year Anniversary Edition)", pref: "anniversary", yr: 2024, items: [
@@ -810,7 +815,7 @@ const CAT = [
 ];
 const SECS = ["Studio albums", "Bonus & anniversary editions", "Mixtapes & EPs", "Singles & collabs", "Guest verses on other artists' songs"];
 const SEC_NOTE = {
-  "Studio albums": "The 7 studio albums, The Fall-Off split by disc.",
+  "Studio albums": "The 7 studio albums. The Fall-Off has Disc 29 and Disc 39 inside it.",
   "Bonus & anniversary editions": "Extra songs from deluxe / anniversary editions.",
   "Mixtapes & EPs": "Earlier tapes, EPs and Might Delete Later. Lots of deep cuts.",
   "Singles & collabs": "Standalone releases plus Dreamville group projects.",
@@ -819,18 +824,28 @@ const SEC_NOTE = {
 let GB = {}, GL = [];
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+function skitType(t) {
+  const x = t.toLowerCase();
+  if (/skit/.test(x)) return "skit";
+  if (/interlude/.test(x)) return "interlude";
+  if (/outro|note to self/.test(x)) return "outro";
+  return "intro";
+}
 function buildCole() {
   GB = {}; GL = []; const all = {}, refs = [];
   CAT.forEach(g => {
-    const G = { id: g.id, sec: g.sec, name: g.name, short: g.short || g.name, yr: g.yr, q: g.q || g.name, pref: g.pref || "", term: g.term || "", va: !!g.va, per: !!g.per, feat: !!g.feat, ids: [] };
+    const G = { heads: {}, id: g.id, sec: g.sec, name: g.name, short: g.short || g.name, yr: g.yr, q: g.q || g.name, pref: g.pref || "", term: g.term || "", va: !!g.va, per: !!g.per, feat: !!g.feat, ids: [] };
+    let pfx = g.id, pendHead = null;
     g.items.forEach(raw => {
-      if (raw[0] === "@") { refs.push([G, raw.slice(1)]); return; }
+      if (raw[0] === "#") { const hp = raw.slice(1).split("|"); pendHead = hp[0]; pfx = hp[1] || g.id; return; }
+      if (raw[0] === "@") { refs.push([G, raw.slice(1), G.ids.length]); G.ids.push(null); return; }
       const p = raw.split("|"), title = p[0], credit = p[1] || "", flags = p[2] || "", yr = p[3] || g.yr;
-      const id = g.id + "-" + slug(title);
+      const id = pfx + "-" + slug(title);
+      if (pendHead) { G.heads[id] = pendHead; pendHead = null; }
       all[id] = {
         id, name: title, tier: null, weapon: COLE, song: true, g: g.id, album: G.short, yr,
         credit: G.feat ? "Guest verse · " + credit : credit, host: G.feat ? credit : "",
-        skit: flags.includes("s"), removed: flags.includes("r"), bonus: flags.includes("b"),
+        skit: flags.includes("s"), stype: flags.includes("s") ? skitType(title) : "", removed: flags.includes("r"), bonus: flags.includes("b"),
         vars: [{ name: "Cover", img: "", alt: null, video: null }], video: null,
         tag: G.feat ? "Guest verse · " + yr : G.per ? G.short + " · " + yr : G.short + " · " + yr, also: []
       };
@@ -838,7 +853,8 @@ function buildCole() {
     });
     GB[g.id] = G; GL.push(G);
   });
-  refs.forEach(([G, id]) => { if (all[id]) { G.ids.push(id); all[id].also.push(G.id); } });
+  refs.forEach(([G, id, ix]) => { if (all[id]) { G.ids[ix] = id; all[id].also.push(G.id); } });
+  GL.forEach(G => { G.ids = G.ids.filter(Boolean); });
   skinsBy[COLE] = all;
 }
 
@@ -997,11 +1013,11 @@ async function openListen(s) {
 
 /* ---------- song-selection screen ---------- */
 const PRESETS = [
-  ["Studio albums", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39"]],
-  ["Studio + bonus editions", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx"]],
-  ["Modern era (KOD → now)", ["kod", "os", "mdl", "bb", "fo29", "fo39", "4yx"]],
-  ["Albums + mixtapes & EPs", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb"]],
-  ["All his own music", ["cw", "bs", "fhd", "4y", "kod", "os", "fo29", "fo39", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb", "sg", "dv3", "dd"]],
+  ["Studio albums", ["cw", "bs", "fhd", "4y", "kod", "os", "fo"]],
+  ["Studio + bonus editions", ["cw", "bs", "fhd", "4y", "kod", "os", "fo", "bsd", "fhdx", "4yx"]],
+  ["Modern era (KOD → now)", ["kod", "os", "mdl", "bb", "fo", "4yx"]],
+  ["Albums + mixtapes & EPs", ["cw", "bs", "fhd", "4y", "kod", "os", "fo", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb"]],
+  ["All his own music", ["cw", "bs", "fhd", "4y", "kod", "os", "fo", "bsd", "fhdx", "4yx", "cu", "wu", "fnl", "ty", "ty2", "ls", "mdl", "bb", "sg", "dv3", "dd"]],
   ["Literally everything", GL_ALL()]
 ];
 function GL_ALL() { return CAT.map(g => g.id); }
@@ -1011,14 +1027,20 @@ const SONGS = () => skinsBy[COLE];
 function loadCS() {
   let raw = null; try { raw = JSON.parse(localStorage.getItem("jcoleSetupV1")); } catch (e) {}
   const ex = readSaved(COLE), all = SONGS();
-  let picked, skits = false;
-  if (ex && ex.set) { picked = ex.set; skits = picked.some(id => all[id] && all[id].skit); }
-  else if (raw && raw.picked) { picked = raw.picked; skits = !!raw.skits; }
+  let picked, types = Object.assign({}, DEF_TYPES), forced = [];
+  if (raw && raw.types) types = Object.assign(types, raw.types);
+  else if (raw && raw.skits) types = { intro: true, outro: true, interlude: true, skit: true };
+  if (raw && raw.forced) forced = raw.forced;
+  if (ex && ex.set) { picked = ex.set; forced = ex.set.filter(id => all[id] && all[id].skit && !types[all[id].stype]); }
+  else if (raw && raw.picked) picked = raw.picked;
   else picked = [...idsOf(PRESETS[0][1])];
-  CS = { picked: new Set(picked.filter(id => all[id])), skits, open: new Set(), q: "" };
+  CS = { picked: new Set(picked.filter(id => all[id])), types, forced: new Set(forced.filter(id => all[id])), open: new Set(), q: "" };
 }
-const saveCS = () => { try { localStorage.setItem("jcoleSetupV1", JSON.stringify({ picked: [...CS.picked], skits: CS.skits })); } catch (e) {} };
-const eligible = id => CS.skits || !SONGS()[id].skit;
+const DEF_TYPES = { intro: true, outro: true, interlude: false, skit: false };
+const TYPE_LABELS = [["intro", "intros"], ["outro", "outros"], ["interlude", "interludes"], ["skit", "skits"]];
+function resetCS() { CS.picked = new Set(idsOf(PRESETS[0][1])); CS.types = Object.assign({}, DEF_TYPES); CS.forced = new Set(); CS.open = new Set(); CS.q = ""; saveCS(); }
+const saveCS = () => { try { localStorage.setItem("jcoleSetupV1", JSON.stringify({ picked: [...CS.picked], types: CS.types, forced: [...CS.forced] })); } catch (e) {} };
+const eligible = id => { const s = SONGS()[id]; return !s.skit || CS.types[s.stype] || CS.forced.has(id); };
 const finalIds = () => [...CS.picked].filter(id => SONGS()[id] && eligible(id));
 function estPicks(n) { let t = 0; for (let k = 1; k < n; k++) t += Math.ceil(Math.log2(k + 1)); return t; }
 
@@ -1027,17 +1049,23 @@ function coleSetup(m) {
   if (!CS) loadCS();
   const has = !!(S && S.set);
   const root = document.createElement("div"); root.className = "cs";
-  root.innerHTML = '<h2>Which J. Cole songs do you want to rank?</h2><div class="lead">Tick whole albums in one click, or open any group to pick individual songs. Your choices are saved.</div><div class="lead" style="margin:6px 0 0">Quick picks:</div><div class="chips" id="cp"></div><div class="ctl"><label><input type="checkbox" id="sk"> Include intros, outros, interludes &amp; skits</label><input type="search" id="fq" placeholder="Find a song…"></div><div id="cgs"></div><div class="note">Catalog checked against Apple Music, Wikipedia and press coverage as of Dec 16, 2026, including The Fall-Off (Feb 2026), Birthday Blizzard \u201926 and the 4 Your Eyez Only 10th Anniversary Edition (Dec 11, 2026). A song that appears on several projects is listed once and counts once; it shows up in every project it belongs to. “7 Minute Drill” is included even though Cole pulled it from streaming. Songs where J. Cole only appears as a guest are in the last section and off by default.</div><div class="cbar"><div class="cn"><b id="cn1"></b><small id="cn2"></small></div>' + (has ? '<button id="bk">Back</button>' : "") + '<button class="go" id="go"></button></div>';
+  root.innerHTML = '<h2>Which J. Cole songs do you want to rank?</h2><div class="lead">Tick whole albums in one click, or open any group to pick individual songs. Your choices are saved.</div><div class="lead" style="margin:6px 0 0">Quick picks:</div><div class="chips" id="cp"></div><div class="ctl"><span id="tg" style="display:contents"></span><input type="search" id="fq" placeholder="Find a song…"></div><div id="cgs"></div><div class="note">Catalog checked against Apple Music, Wikipedia and press coverage as of Dec 16, 2026, including The Fall-Off (Feb 2026), Birthday Blizzard \u201926 and the 4 Your Eyez Only 10th Anniversary Edition (Dec 11, 2026). A song that appears on several projects is listed once and counts once; it shows up in every project it belongs to. “7 Minute Drill” is included even though Cole pulled it from streaming. Songs where J. Cole only appears as a guest are in the last section and off by default.</div><div class="cbar"><div class="cn"><b id="cn1"></b><small id="cn2"></small></div>' + (has ? '<button id="bk">Back</button>' : "") + '<button class="go" id="go"></button></div>';
   m.appendChild(root);
   const chips = root.querySelector("#cp");
   PRESETS.forEach(([t, gids]) => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => { CS.picked = new Set(idsOf(gids)); saveCS(); draw(); }; chips.appendChild(b); });
   const cl = document.createElement("button"); cl.textContent = "Clear all"; cl.onclick = () => { CS.picked = new Set(); saveCS(); draw(); }; chips.appendChild(cl);
-  const sk = root.querySelector("#sk"); sk.checked = CS.skits; sk.onchange = () => { CS.skits = sk.checked; saveCS(); draw(); };
+  const rs = document.createElement("button"); rs.textContent = "Reset to default selection"; rs.onclick = () => { resetCS(); fq.value = ""; draw(); }; chips.appendChild(rs);
+  const tg = root.querySelector("#tg");
+  TYPE_LABELS.forEach(([k, lbl]) => {
+    const lb = document.createElement("label"), cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!CS.types[k];
+    cb.onchange = () => { CS.types[k] = cb.checked; saveCS(); draw(); };
+    lb.append(cb, document.createTextNode(" Include " + lbl)); tg.appendChild(lb);
+  });
   const fq = root.querySelector("#fq"); fq.value = CS.q; fq.oninput = () => { CS.q = fq.value.trim(); draw(true); };
   if (has) root.querySelector("#bk").onclick = () => go("L");
   root.querySelector("#go").onclick = startCole;
 
-  function setGroup(G, on) { G.ids.filter(eligible).forEach(id => on ? CS.picked.add(id) : CS.picked.delete(id)); saveCS(); }
+  function setGroup(G, on) { G.ids.forEach(id => { if (on) CS.picked.add(id); else { CS.picked.delete(id); CS.forced.delete(id); } }); saveCS(); }
   function groupEl(G, q) {
     const vis = q ? G.ids.filter(id => (SONGS()[id].name + " " + SONGS()[id].credit + " " + G.name).toLowerCase().includes(q)) : G.ids;
     if (q && !vis.length) return null;
@@ -1054,8 +1082,8 @@ function coleSetup(m) {
     cv.onerror = () => { cv.onerror = null; cv.src = tile(first); };
     const tt = document.createElement("div"); tt.innerHTML = '<div class="t"></div><div class="m"></div>';
     tt.querySelector(".t").textContent = G.name;
-    const skitN = G.ids.filter(id => SONGS()[id].skit).length;
-    tt.querySelector(".m").textContent = G.yr + " · " + G.ids.length + " song" + (G.ids.length === 1 ? "" : "s") + (skitN && !CS.skits ? " (" + skitN + " intro/skit hidden)" : "");
+    const skitN = G.ids.filter(id => SONGS()[id].skit).length, hiddenN = G.ids.filter(id => !eligible(id)).length;
+    tt.querySelector(".m").textContent = G.yr + " · " + G.ids.length + " song" + (G.ids.length === 1 ? "" : "s") + (skitN && hiddenN ? " (" + hiddenN + " intro/outro/interlude/skit off)" : "");
     const ct = document.createElement("div"); ct.className = "ct"; ct.innerHTML = "<b>" + sel + "</b> / " + elig.length + " selected";
     const ar = document.createElement("div"); ar.className = "ar"; ar.textContent = "▸";
     hd.append(cb, cv, tt, ct, ar);
@@ -1067,16 +1095,20 @@ function coleSetup(m) {
       const a1 = document.createElement("button"); a1.textContent = "Select all"; a1.onclick = () => { setGroup(G, true); draw(); };
       const a2 = document.createElement("button"); a2.textContent = "Select none"; a2.onclick = () => { setGroup(G, false); draw(); };
       acts.append(a1, a2); body.appendChild(acts);
-      const sl = document.createElement("div"); sl.className = "sl";
+      const sl = document.createElement("div"); sl.className = "sl"; let cur = sl;
       vis.forEach(id => {
+        if (G.heads[id]) { cur = document.createElement("div"); cur.className = "discbox"; const hh = document.createElement("div"); hh.className = "dischead"; hh.textContent = G.heads[id]; cur.appendChild(hh); sl.appendChild(cur); }
         const s = SONGS()[id], dim = !eligible(id);
         const lab = document.createElement("label"); if (dim) lab.className = "dim";
-        const c2 = document.createElement("input"); c2.type = "checkbox"; c2.checked = CS.picked.has(id) && !dim; c2.disabled = dim;
-        c2.onchange = () => { if (c2.checked) CS.picked.add(id); else CS.picked.delete(id); saveCS(); draw(true); };
+        const c2 = document.createElement("input"); c2.type = "checkbox"; c2.checked = CS.picked.has(id) && !dim;
+        c2.onchange = () => {
+          if (c2.checked) { CS.picked.add(id); if (dim) CS.forced.add(id); } else { CS.picked.delete(id); CS.forced.delete(id); }
+          saveCS(); draw(true);
+        };
         const sp = document.createElement("span"); sp.textContent = s.name;
         const notes = [s.credit && !G.feat ? s.credit : (G.feat ? s.credit.replace("Guest verse · ", "on ") : ""), s.skit ? "intro / interlude / skit" : "", s.removed ? "removed from streaming" : "", s.bonus ? "bonus track" : "", s.g !== G.id ? "also on " + GB[s.g].short : "", s.also.length && s.g === G.id ? "also on " + s.also.map(x => GB[x].short).join(", ") : ""].filter(Boolean).join(" · ");
         if (notes) { const sm = document.createElement("small"); sm.textContent = notes; sp.appendChild(sm); }
-        lab.append(c2, sp); sl.appendChild(lab);
+        lab.append(c2, sp); cur.appendChild(lab);
       });
       body.appendChild(sl); el.appendChild(body);
     }
