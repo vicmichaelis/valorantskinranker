@@ -26,6 +26,13 @@ main{max-width:1300px;margin:0 auto;padding:10px 20px 40px}
 .vs{align-self:center;font-weight:800;font-size:26px;color:var(--red)}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;transition:.15s}
 .card.pick{cursor:pointer}
+kbd{background:#1b242d;border:1px solid #33414f;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 11.5px ui-monospace,Menlo,Consolas,monospace;color:var(--txt)}
+button kbd{margin-left:4px;opacity:.85}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.tn{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.tn select{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#1b2733;border:1px solid #3a4a5b;color:var(--txt);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.18s;z-index:60;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
 .card.chosen{border-color:#3ddc84!important;box-shadow:0 0 0 4px rgba(61,220,132,.45),0 0 28px rgba(61,220,132,.5);transform:scale(1.025)!important;position:relative;z-index:2}
 .card.chosen::after{content:"\2713  PICKED";position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#3ddc84;color:#06210f;font-weight:800;font-size:14px;letter-spacing:.08em;padding:4px 14px;border-radius:999px;z-index:3}
 .card.notchosen{opacity:.35;transition:opacity .1s}
@@ -315,7 +322,8 @@ function normalize(reset) {
   S.ranked = S.ranked.map(g => Array.isArray(g) ? g : [g]).map(g => g.filter(ok)).filter(g => g.length);
   S.pending = S.pending.filter(ok); S.pivot = null;
   if (S.cur && !ok(S.cur)) S.cur = null;
-  const known = new Set([...S.ranked.flat(), ...S.pending, S.cur]);
+  S.cut = (S.cut || []).filter(ok); S.skipped = (S.skipped || []).filter(ok);
+  const known = new Set([...S.ranked.flat(), ...S.pending, S.cur, ...S.cut, ...S.skipped]);
   Object.keys(skins).forEach(id => { if (!known.has(id)) S.pending.push(id); });
   if (reset && S.cur != null) { S.lo = 0; S.hi = S.ranked.length; }
   if (S.hi > S.ranked.length) S.hi = S.ranked.length;
@@ -326,14 +334,14 @@ function pickWeapon(w) {
   W = w; S = null; skins = skinsBy[w];
   const saved = readSaved(w);
   if (!saved) { if (isWeapon(w) || w === COLE) return go("S"); return startRanking("all"); }
-  S = saved; S.mode = S.mode || "all"; S.hist = S.hist || [];
+  S = saved; S.mode = S.mode || "all"; S.hist = S.hist || []; S.cut = S.cut || []; S.skipped = S.skipped || []; S.topN = S.topN || 0;
   normalize();
   advance(); save(); go("R");
 }
 
 function startRanking(mode, set) {
   skins = activeSkins(W, mode, set);
-  S = { mode, ranked: [], pending: shuffle(Object.keys(skins)), cur: null, lo: 0, hi: 0, hist: [] };
+  S = { mode, ranked: [], pending: shuffle(Object.keys(skins)), cur: null, lo: 0, hi: 0, hist: [], cut: [], skipped: [], topN: 0 };
   if (set) S.set = set.slice();
   advance(); save(); go("R");
 }
@@ -379,13 +387,50 @@ function advance() {
     if (S.cur == null) {
       if (!S.pending.length) return;
       S.cur = S.pending.shift(); S.lo = 0; S.hi = S.ranked.length; S.pivot = null;
+      // Top-N mode: when the list is full, first face the item sitting at the cutoff. Losing to it means "not in the top N" after a single pick.
+      if (S.topN && S.ranked.length && placed() >= S.topN) S.pivot = S.ranked.length - 1;
     }
-    if (S.lo >= S.hi) { S.ranked.splice(S.lo, 0, [S.cur]); S.cur = null; continue; }
+    if (S.lo >= S.hi) { S.ranked.splice(S.lo, 0, [S.cur]); S.cur = null; trim(); continue; }
     flip = Math.random() < .5;
     return;
   }
 }
-const snap = () => JSON.stringify({ ranked: S.ranked, pending: S.pending, cur: S.cur, lo: S.lo, hi: S.hi });
+// Top-N mode: anything whose rank would be lower than N drops out of the ranking (kept in S.cut so it can be restored).
+function trim() {
+  const N = S.topN; if (!N) return;
+  let n = placed();
+  while (S.ranked.length > 1 && n - S.ranked[S.ranked.length - 1].length >= N) { const g = S.ranked.pop(); n -= g.length; S.cut.push(...g); }
+  if (S.hi > S.ranked.length) S.hi = S.ranked.length;
+  if (S.lo > S.hi) S.lo = S.hi;
+}
+function setTopN(v) {
+  v = +v || 0; const old = S.topN || 0; if (v === old) return;
+  S.topN = v;
+  if (!v || v > old) { if (old && S.cut.length) { S.pending.push(...shuffle(S.cut.slice())); S.cut = []; } if (!v && S.cut.length) { S.pending.push(...shuffle(S.cut.slice())); S.cut = []; } }
+  S.pivot = null; trim();
+  if (S.cur == null || S.lo >= S.hi) advance();
+  save(); render();
+}
+function skip() {
+  if (S.cur == null || pickLock) return;
+  S.hist.push(snap()); if (S.hist.length > 25) S.hist.shift();
+  const nm = skins[S.cur] ? skins[S.cur].name : "";
+  S.skipped.push(S.cur); S.cur = null; S.pivot = null;
+  advance(); save(); render(); toast("Skipped: " + nm + " (U to undo)");
+}
+function restoreSkipped() {
+  if (!S.skipped.length) return;
+  S.pending.push(...S.skipped); S.skipped = [];
+  if (S.cur == null) advance();
+  save(); render();
+}
+let toastT;
+function toast(t) {
+  let d = document.getElementById("toast");
+  if (!d) { d = document.createElement("div"); d.id = "toast"; document.body.appendChild(d); }
+  d.textContent = t; d.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => d.classList.remove("on"), 1800);
+}
+const snap = () => JSON.stringify({ ranked: S.ranked, pending: S.pending, cur: S.cur, lo: S.lo, hi: S.hi, cut: S.cut || [], skipped: S.skipped || [] });
 
 let pickLock = false;
 // Brief highlight of the picked card (clicks, taps and arrow keys all go through here) so viewers can see the choice.
@@ -409,18 +454,21 @@ function commitChoose(curWins) {
 }
 // "Can't decide" option 1: the challenger ties with the skin it is facing, so it joins that skin's rank group.
 function tie() {
+  if (pickLock) return;
   S.hist.push(snap()); if (S.hist.length > 25) S.hist.shift();
-  S.ranked[pivot()].push(S.cur); S.cur = null; S.pivot = null;
-  advance(); save(); render();
+  const tn = skins[S.cur] ? skins[S.cur].name : "";
+  S.ranked[pivot()].push(S.cur); S.cur = null; S.pivot = null; trim();
+  advance(); save(); render(); toast("Tie: " + tn);
 }
 // "Can't decide" option 2: face a different already-ranked skin. Any skin inside the remaining range is a valid test.
 function otherMatchup() {
+  if (pickLock || S.cur == null) return;
   const c = []; for (let i = S.lo; i < S.hi; i++) if (i !== pivot()) c.push(i);
   if (!c.length) return;
   S.pivot = c[Math.floor(Math.random() * c.length)]; flip = Math.random() < .5; decideOpen = false; save(); render();
 }
 function undo() {
-  if (!S.hist.length) return;
+  if (!S.hist.length || pickLock) return;
   Object.assign(S, JSON.parse(S.hist.pop())); S.pivot = null; decideOpen = false; flip = Math.random() < .5; save(); render();
 }
 function restart() {
@@ -431,7 +479,7 @@ function restart() {
 function remaining() {
   let n = Math.max(0, Math.ceil(Math.log2((S.hi - S.lo) + 1)));
   let k = S.ranked.length + (S.cur ? 1 : 0);
-  for (let i = 0; i < S.pending.length; i++) { n += Math.ceil(Math.log2(k + 1)); k++; }
+  for (let i = 0; i < S.pending.length; i++) { n += Math.ceil(Math.log2(Math.min(k, S.topN || 1e9) + 1)); k++; }
   return n;
 }
 
@@ -538,7 +586,7 @@ function render() {
   if (view === "A") return admin(m);
   if (view === "S" && W) return W === COLE ? coleSetup(m) : setup(m);
   if (!hasW) return go("H");
-  const total = Object.keys(skins).length, done = placed();
+  const total = Object.keys(skins).length, done = placed() + (S.cut || []).length + (S.skipped || []).length;
   $("pb").style.width = (done / total * 100) + "%";
   if (view === "R") return rank(m, total, done);
   if (view === "I") return shareView(m, done);
@@ -555,7 +603,7 @@ function home(m) {
     const g = document.createElement("div"); g.className = "wgrid";
     keys.forEach(k => {
       const sv = readSaved(k), total = Object.keys(activeSkins(k, sv ? sv.mode : "all", sv && sv.set)).length;
-      const d = sv ? sv.ranked.reduce((n, x) => n + (Array.isArray(x) ? x.length : 1), 0) : 0;
+      const d = sv ? sv.ranked.reduce((n, x) => n + (Array.isArray(x) ? x.length : 1), 0) + (sv.cut || []).length + (sv.skipped || []).length : 0;
       const b = document.createElement("button");
       b.innerHTML = k.toUpperCase() + "<small>" + (sv ? d + " / " + total + " ranked" + (sv.mode === "premium" ? " (Premium+)" : "") + " · continue" : (k === COLE ? total + " songs in the catalog · choose & start" : total + " " + (isWeapon(k) ? "skins" : "to rank") + " · start")) + "</small>";
       b.onclick = () => pickWeapon(k); g.appendChild(b);
@@ -567,12 +615,16 @@ function home(m) {
 
 function rank(m, total, done) {
   if (S.cur == null) {
-    $("info").textContent = "All " + total + (S.mode === "premium" ? " Premium+ " : " ") + nounOf(W) + " ranked!";
-    m.innerHTML = '<div class="msg" style="padding:18px 10px 6px"><h2 style="margin:0 0 6px;color:#ece8e1">You are done 🎉</h2>Here is your top 10 to download or copy. Your full list is under “My ranking”.</div>';
+    const nCut = S.cut.length, nSk = S.skipped.length;
+    $("info").textContent = S.topN ? "Top " + S.topN + " locked in!" : "All " + (total - nSk) + (S.mode === "premium" ? " Premium+ " : " ") + nounOf(W) + " ranked!";
+    m.innerHTML = '<div class="msg" style="padding:18px 10px 6px"><h2 style="margin:0 0 6px;color:#ece8e1">You are done 🎉</h2>Here is your top 10 to download or copy. Your full list is under “My ranking”.' + (nCut ? "<br>" + nCut + " fell below your top " + S.topN + " and aren’t ranked." : "") + (nSk ? "<br>" + nSk + " skipped." : "") + "</div>";
+    const dtl = document.createElement("div"); dtl.className = "tools"; dtl.style.justifyContent = "center"; dtl.appendChild(topNControl());
+    if (nSk) { const rb = document.createElement("button"); rb.textContent = "Restore " + nSk + " skipped"; rb.onclick = restoreSkipped; dtl.appendChild(rb); }
+    m.appendChild(dtl);
     sharePanel(m);
     return;
   }
-  $("info").textContent = (S.mode === "premium" ? "Premium+ only · " : "") + done + " of " + total + " placed · about " + remaining() + " picks left" + (TOUCH ? " · tap one to pick it" : " · ← / → keys to choose");
+  $("info").textContent = (S.mode === "premium" ? "Premium+ only · " : "") + done + " of " + total + " sorted · about " + remaining() + " picks left" + (S.topN ? " · top " + S.topN + " only" : "") + (TOUCH ? " · tap one to pick it" : " · ← / → keys to choose");
   const mid = pivot(), a = S.cur, b = S.ranked[mid][0];
   const left = flip ? b : a, right = flip ? a : b;
   const arena = document.createElement("div"); arena.className = "arena";
@@ -580,14 +632,17 @@ function rank(m, total, done) {
   arena.append(cardEl(skins[left], () => choose(left === a)), vs, cardEl(skins[right], () => choose(right === a)));
   m.appendChild(arena);
   const tools = document.createElement("div"); tools.className = "tools"; tools.style.justifyContent = "center"; tools.style.marginTop = "18px";
-  tools.innerHTML = '<button id="un">Undo</button><button id="cd">Can\u2019t decide</button>';
+  const kh = k => TOUCH ? "" : " <kbd>" + k + "</kbd>";
+  tools.innerHTML = '<button id="un">Undo' + kh("U") + '</button><button id="sk">Skip' + kh("S") + '</button><button id="cd">Can\u2019t decide' + kh("C") + '</button>';
+  tools.appendChild(topNControl());
   m.appendChild(tools);
+  $("sk").onclick = skip;
   $("un").disabled = !S.hist.length; $("un").onclick = undo;
   $("cd").classList.toggle("on", decideOpen);
   $("cd").onclick = () => { decideOpen = !decideOpen; render(); };
   if (decideOpen) {
     const p = document.createElement("div"); p.className = "decide";
-    p.innerHTML = '<b>Can\u2019t pick between these two?</b>A tie gives both ' + (W === COLE ? "songs" : "skins") + ' the same rank, so your ranking stays honest. Or get a different matchup and place this ' + itemOf(W) + ' another way.<div class="tools" style="justify-content:center"><button id="ti">Call it a tie</button><button id="dm">Different matchup</button><button id="cx">Cancel</button></div>' + (S.hi - S.lo <= 1 ? '<div style="font-size:12px">No other matchup is possible for this ' + itemOf(W) + ' right now, so choose a winner or call it a tie.</div>' : "");
+    p.innerHTML = '<b>Can\u2019t pick between these two?</b>A tie gives both ' + (W === COLE ? "songs" : "skins") + ' the same rank, so your ranking stays honest. Or get a different matchup and place this ' + itemOf(W) + ' another way.<div class="tools" style="justify-content:center"><button id="ti">Call it a tie' + kh("T") + '</button><button id="dm">Different matchup' + kh("M") + '</button><button id="cx">Cancel' + kh("C") + '</button></div>' + (S.hi - S.lo <= 1 ? '<div style="font-size:12px">No other matchup is possible for this ' + itemOf(W) + ' right now, so choose a winner or call it a tie.</div>' : "");
     m.appendChild(p);
     $("ti").onclick = tie; $("dm").onclick = otherMatchup; $("cx").onclick = () => { decideOpen = false; render(); };
     $("dm").disabled = S.hi - S.lo <= 1;
@@ -596,13 +651,45 @@ function rank(m, total, done) {
   const h = document.createElement("div"); h.className = "hint";
   h.textContent = (W === COLE ? (TOUCH ? "Tap the song you like more. " : "Click the song you like more. ") + "Need a refresher? Hit ▶ Listen on a card." : TOUCH ? "Tap the " + itemOf(W) + " you like more. Tap the small thumbnails to see other versions (swipe the strip for more)." : "Click the " + itemOf(W) + " you like more. Click the small thumbnails to see other versions.") + " Can\u2019t decide? Use the button above. You can stop anytime: your ranking is saved.";
   m.appendChild(h);
+  if (!TOUCH) {
+    const kb = document.createElement("div"); kb.className = "keys";
+    const ls = W === COLE ? ["1 / 2|listen left / right"] : [];
+    kb.innerHTML = [["← / A", "pick left"], ["→ / D", "pick right"], ["T", "tie"], ["M", "different matchup"], ["S", "skip"], ["U", "undo"], ["C", "can’t decide"]].concat(ls.map(x => x.split("|"))).map(([k, t]) => "<span><kbd>" + k + "</kbd> " + t + "</span>").join("");
+    m.appendChild(kb);
+  }
+  preloadNext();
+}
+function topNControl() {
+  const l = document.createElement("label"); l.className = "tn"; l.append("Only rank my top ");
+  const sel = document.createElement("select");
+  [[0, "all"], [5, "5"], [10, "10"], [15, "15"], [20, "20"], [25, "25"], [30, "30"], [50, "50"], [100, "100"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); });
+  sel.value = S.topN || 0; sel.onchange = () => setTopN(sel.value);
+  l.appendChild(sel); return l;
+}
+// Warm the image cache for whatever could be on screen next so the next matchup appears instantly.
+const PRE = new Map();
+function preImg(u) { if (!u || PRE.has(u)) return; const i = new Image(); i.referrerPolicy = "no-referrer"; i.src = u; PRE.set(u, i); if (PRE.size > 120) PRE.delete(PRE.keys().next().value); }
+function preItem(id) {
+  const s = skins[id]; if (!s) return;
+  if (s.song) { const v = s.vars[0]; if (v.img) preImg(v.img); else ensureArt(s).then(u => preImg(u)); return; }
+  s.vars.slice(0, 3).forEach(v => { preImg(v.img); });
+}
+function preloadNext() {
+  setTimeout(() => {
+    if (!S || S.cur == null) return;
+    const ids = new Set(S.pending.slice(0, 3));
+    const mid = pivot(), r = S.ranked;
+    [(S.lo + mid) >> 1, (mid + 1 + S.hi) >> 1, r.length >> 1, 0, r.length - 1].forEach(p => { if (r[p]) ids.add(r[p][0]); });
+    ids.forEach(preItem);
+  }, 0);
 }
 
 function list(m, total, done) {
-  $("info").textContent = (S.mode === "premium" ? "Premium+ only · " : "") + done + " ranked, " + (total - done) + " still to place";
+  $("info").textContent = (S.mode === "premium" ? "Premium+ only · " : "") + placed() + " ranked" + (S.cut.length ? ", " + S.cut.length + " below your top " + S.topN : "") + (S.skipped.length ? ", " + S.skipped.length + " skipped" : "") + ", " + (total - done) + " still to place";
   const tools = document.createElement("div"); tools.className = "tools";
-  tools.innerHTML = '<button id="cp">Copy as text</button><button id="sh">Share top 10 image</button>' + (W === COLE ? '<button id="cs">Change songs</button>' : "") + '<button id="rs">Start over</button>';
+  tools.innerHTML = '<button id="cp">Copy as text</button><button id="sh">Share top 10 image</button>' + (W === COLE ? '<button id="cs">Change songs</button>' : "") + '<button id="rs">Start over</button>' + (S.skipped.length ? '<button id="rk">Restore ' + S.skipped.length + ' skipped</button>' : "");
   m.appendChild(tools);
+  if (S.skipped.length) $("rk").onclick = restoreSkipped;
   $("cp").onclick = () => navigator.clipboard.writeText(flat().map(e => (e.tied ? "T" : "") + e.rank + ". " + skins[e.id].name + (W === COLE ? " (" + skins[e.id].album + ")" : "")).join("\n")).then(() => $("cp").textContent = "Copied!");
   $("rs").onclick = restart;
   if (W === COLE) $("cs").onclick = () => go("S");
@@ -757,15 +844,23 @@ function admin(m) {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeVideo(); return; }
+  if (e.key === "Escape") { closeVideo(); if (decideOpen && view === "R") { decideOpen = false; render(); } return; }
   if (document.getElementById("vm")) return;
   if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   if (view !== "R" || !S || S.cur == null) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); undo(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
   const mid = pivot(), a = S.cur, b = S.ranked[mid][0];
   const left = flip ? b : a, right = flip ? a : b;
-  if (e.key === "ArrowLeft") choose(left === a);
-  else if (e.key === "ArrowRight") choose(right === a);
-  else if (e.key === "z" && (e.ctrlKey || e.metaKey)) undo();
+  if (k === "arrowleft" || k === "a") choose(left === a);
+  else if (k === "arrowright" || k === "d") choose(right === a);
+  else if (k === "t") tie();
+  else if (k === "m") otherMatchup();
+  else if (k === "s") skip();
+  else if (k === "u") undo();
+  else if (k === "c") { decideOpen = !decideOpen; render(); }
+  else if ((k === "1" || k === "2") && W === COLE) { const s2 = skins[k === "1" ? left : right]; if (s2 && s2.song) openListen(s2); }
 });
 /* =====================================================================
    J. COLE SONG RANKER
